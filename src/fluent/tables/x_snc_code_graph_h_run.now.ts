@@ -1,0 +1,81 @@
+import {
+    Table,
+    ReferenceColumn,
+    IntegerColumn,
+    ChoiceColumn,
+    JsonColumn,
+    DateTimeColumn,
+    StringColumn,
+} from '@servicenow/sdk/core'
+
+export const x_snc_code_graph_h_run = Table({
+    name: 'x_snc_code_graph_h_run',
+    label: 'Analysis Run',
+    display: 'run_number',
+    schema: {
+        request: ReferenceColumn({
+            label: 'Analysis Request',
+            referenceTable: 'x_snc_code_graph_h_request',
+            mandatory: true,
+        }),
+        run_number: IntegerColumn({ label: 'Run Number' }),
+        status: ChoiceColumn({
+            label: 'Status',
+            dropdown: 'dropdown_with_none',
+            choices: {
+                running: { label: 'Running', sequence: 10 },
+                complete: { label: 'Complete', sequence: 20 },
+                partial: { label: 'Partial', sequence: 30 },
+                truncated: { label: 'Truncated', sequence: 40 },
+                stopped: { label: 'Stopped', sequence: 50 },
+            },
+        }),
+        phase: ChoiceColumn({
+            label: 'Phase',
+            dropdown: 'dropdown_with_none',
+            choices: {
+                queued: { label: 'Queued', sequence: 10 },
+                crawling: { label: 'Crawling', sequence: 20 },
+                awaiting_user: { label: 'Awaiting User', sequence: 30 },
+                rules_path: { label: 'Rules Path', sequence: 40 },
+                awaiting_logs: { label: 'Awaiting Logs', sequence: 50 },
+                correlating: { label: 'Correlating', sequence: 60 },
+                finalising: { label: 'Finalising', sequence: 70 },
+            },
+        }),
+        truncated_reason: ChoiceColumn({
+            label: 'Truncated Reason',
+            dropdown: 'dropdown_with_none',
+            choices: {
+                max_depth: { label: 'Max Depth', sequence: 10 },
+                max_nodes: { label: 'Max Nodes', sequence: 20 },
+                max_seconds: { label: 'Max Seconds', sequence: 30 },
+                user_stop: { label: 'User Stop', sequence: 40 },
+            },
+        }),
+        mode: ChoiceColumn({
+            label: 'Mode',
+            dropdown: 'dropdown_with_none',
+            choices: {
+                narrated: { label: 'Narrated', sequence: 10 },
+                step_through: { label: 'Step Through', sequence: 20 },
+            },
+        }),
+        mode_switches: JsonColumn({ label: 'Mode Switches', maxLength: 65000 }),
+        baseline_run: ReferenceColumn({ label: 'Baseline Run', referenceTable: 'x_snc_code_graph_h_run' }),
+        started_at: DateTimeColumn({ label: 'Started At' }),
+        ended_at: DateTimeColumn({ label: 'Ended At' }),
+        working_seconds: IntegerColumn({ label: 'Working Seconds' }),
+        node_count: IntegerColumn({ label: 'Node Count' }),
+        jump_count: IntegerColumn({ label: 'Jump Count' }),
+        trigger_count: IntegerColumn({ label: 'Trigger Count' }),
+        progress: StringColumn({ label: 'Progress', maxLength: 250 }),
+        crawl_state: JsonColumn({ label: 'Crawl State', maxLength: 1000000 }),
+        pending_decision: JsonColumn({ label: 'Pending Decision', maxLength: 65000 }),
+        announcement_cursor: IntegerColumn({ label: 'Announcement Cursor' }),
+        log_window_start: DateTimeColumn({ label: 'Log Window Start' }),
+        log_window_end: DateTimeColumn({ label: 'Log Window End' }),
+        settings_snapshot: JsonColumn({ label: 'Settings Snapshot', maxLength: 65000 }),
+        rulebook_version: StringColumn({ label: 'Rulebook Version', maxLength: 40 }),
+    },
+})

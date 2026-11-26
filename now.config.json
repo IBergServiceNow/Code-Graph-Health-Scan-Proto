@@ -1,0 +1,7 @@
+{
+  "scope": "x_snc_code_graph_h",
+  "scopeId": "3ea29ff83b341b908d00512a85e45a8c",
+  "name": "Code Graph Health Scan Proto 1",
+  "description": "Prototype (iteration 1) of Code Graph Health Scan: guided, reachability-bounded performance analysis of ServiceNow scripted artefacts with team-shared, traced analysis requests. Scope: x_snc_code_graph_h.",
+  "tsconfigPath": "./src/server/tsconfig.json"
+}

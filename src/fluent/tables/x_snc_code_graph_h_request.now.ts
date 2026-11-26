@@ -1,0 +1,82 @@
+import {
+    Table,
+    ReferenceColumn,
+    TableNameColumn,
+    DocumentIdColumn,
+    ChoiceColumn,
+    IntegerColumn,
+    StringColumn,
+    JsonColumn,
+} from '@servicenow/sdk/core'
+
+export const x_snc_code_graph_h_request = Table({
+    name: 'x_snc_code_graph_h_request',
+    label: 'Analysis Request',
+    extends: 'task',
+    autoNumber: {
+        prefix: 'CGHP',
+        number: 1000,
+        numberOfDigits: 7,
+    },
+    schema: {
+        application: ReferenceColumn({ label: 'Application', referenceTable: 'sys_scope' }),
+        artefact_table: TableNameColumn({ label: 'Artefact Table' }),
+        artefact: DocumentIdColumn({ label: 'Artefact', dependent: 'artefact_table' }),
+        artefact_type: ChoiceColumn({
+            label: 'Artefact Type',
+            dropdown: 'dropdown_with_none',
+            choices: {
+                business_rule: { label: 'Business Rule', sequence: 10 },
+                script_include: { label: 'Script Include', sequence: 20 },
+                ui_action: { label: 'UI Action', sequence: 30 },
+                script_action: { label: 'Script Action', sequence: 40 },
+                scheduled_job: { label: 'Scheduled Job', sequence: 50 },
+                client_script: { label: 'Client Script', sequence: 60 },
+            },
+        }),
+        mode: ChoiceColumn({
+            label: 'Mode',
+            dropdown: 'dropdown_with_none',
+            choices: {
+                narrated: { label: 'Narrated', sequence: 10 },
+                step_through: { label: 'Step Through', sequence: 20 },
+            },
+        }),
+        analysis_status: ChoiceColumn({
+            label: 'Analysis Status',
+            default: 'draft',
+            dropdown: 'dropdown_without_none',
+            choices: {
+                draft: { label: 'Draft', sequence: 10 },
+                running: { label: 'Running', sequence: 20 },
+                awaiting_user: { label: 'Awaiting User', sequence: 30 },
+                completed: { label: 'Completed', sequence: 40 },
+                partial: { label: 'Partial', sequence: 50 },
+                truncated: { label: 'Truncated', sequence: 60 },
+                cancelled: { label: 'Cancelled', sequence: 70 },
+            },
+        }),
+        max_depth: IntegerColumn({ label: 'Max Depth' }),
+        max_nodes: IntegerColumn({ label: 'Max Nodes' }),
+        scope_policy: ChoiceColumn({
+            label: 'Scope Policy',
+            default: 'stay_in_scope',
+            dropdown: 'dropdown_without_none',
+            choices: {
+                stay_in_scope: { label: 'Stay In Scope', sequence: 10 },
+                allow_confirmed_boundary: { label: 'Allow Confirmed Boundary', sequence: 20 },
+            },
+        }),
+        log_window_days: IntegerColumn({ label: 'Log Window (Days)' }),
+        latest_run: ReferenceColumn({ label: 'Latest Run', referenceTable: 'x_snc_code_graph_h_run' }),
+        baseline_run: ReferenceColumn({ label: 'Baseline Run', referenceTable: 'x_snc_code_graph_h_run' }),
+        follow_up_of: ReferenceColumn({ label: 'Follow-up Of', referenceTable: 'x_snc_code_graph_h_request' }),
+        rulebook_version: StringColumn({ label: 'Rulebook Version', maxLength: 40 }),
+        settings_snapshot: JsonColumn({ label: 'Settings Snapshot', maxLength: 65000 }),
+        blocked_attempts: IntegerColumn({ label: 'Blocked Attempts', default: 0 }),
+        findings_high: IntegerColumn({ label: 'Findings (High)', default: 0 }),
+        findings_medium: IntegerColumn({ label: 'Findings (Medium)', default: 0 }),
+        findings_low: IntegerColumn({ label: 'Findings (Low)', default: 0 }),
+        findings_confirmed: IntegerColumn({ label: 'Findings (Runtime Confirmed)', default: 0 }),
+    },
+})

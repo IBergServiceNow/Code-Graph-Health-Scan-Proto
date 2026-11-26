@@ -1,0 +1,25 @@
+{
+    "name": "x-snc-code-graph-health-scan-proto-1",
+    "version": "1.0.0",
+    "description": "Prototype (iteration 1) of Code Graph Health Scan: guided, reachability-bounded performance analysis of ServiceNow scripted artefacts with team-shared, traced analysis requests. Scope: x_snc_code_graph_h.",
+    "license": "UNLICENSED",
+    "imports": {
+        "#now:*": "./@types/servicenow/fluent/*/index.js"
+    },
+    "scripts": {
+        "build": "now-sdk build",
+        "deploy": "now-sdk install",
+        "transform": "now-sdk transform",
+        "types": "now-sdk dependencies"
+    },
+    "dependencies": {
+        "react": "18.2.0",
+        "react-dom": "18.2.0",
+        "@servicenow/react-components": "0.1.8"
+    },
+    "devDependencies": {
+        "@servicenow/sdk": "4.14.3",
+        "@servicenow/glide": "27.0.5",
+        "@types/react": "18.3.12"
+    }
+}
