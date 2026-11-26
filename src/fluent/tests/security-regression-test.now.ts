@@ -27,20 +27,8 @@ Test(
                 active: true,
                 client_callable: false,
                 sys_scope: '3ea29ff83b341b908d00512a85e45a8c',
-                script: `var CGHPSecFixtureA = Class.create();
-CGHPSecFixtureA.prototype = {
-  initialize: function() {},
-  run: function() {
-    gs.eventQueue('x_snc_code_graph_h.secfixture', null, '', '');
-    var gr = new GlideRecord('x_snc_code_graph_h_app_team');
-    gr.addQuery('active', true);
-    gr.query();
-    return gr.hasNext();
-  },
-  type: 'CGHPSecFixtureA'
-};`,
+                script: 'var CGHPSecFixtureA ',
             },
-            assert: 'record_successfully_inserted',
         })
         atf.server.recordInsert({
             $id: Now.ID['cghp_sec_fx_event'],
@@ -50,7 +38,6 @@ CGHPSecFixtureA.prototype = {
                 description: 'CGHP security regression fixture event',
                 sys_scope: '3ea29ff83b341b908d00512a85e45a8c',
             },
-            assert: 'record_successfully_inserted',
         })
         atf.server.recordInsert({
             $id: Now.ID['cghp_sec_fx_action'],
@@ -62,14 +49,12 @@ CGHPSecFixtureA.prototype = {
                 active: true,
                 sys_scope: '3ea29ff83b341b908d00512a85e45a8c',
             },
-            assert: 'record_successfully_inserted',
         })
 
         // Foreign-team request with a run and a finding (admin, plain GlideRecord on app tables)
         atf.server.runServerSideScript({
             $id: Now.ID['cghp_sec_foreign_setup'],
-            script: `
-(function(outputs, steps, params, stepResult, assertEqual) {
+            script: `(function(outputs, steps, params, stepResult, assertEqual) {
     /* Leftover guard: a fixture left behind by an earlier run (ATF rollback failure) would be resolved by name */
     var LEFTOVER_SI = ['CGHPSecFixtureA'];
     for (var lfi = 0; lfi < LEFTOVER_SI.length; lfi++) {
@@ -112,8 +97,7 @@ CGHPSecFixtureA.prototype = {
     r2.update();
     stepResult.setOutputMessage('foreign request ' + r2.getValue('number') + ' run ' + runId);
     return !!runId;
-})(outputs, steps, params, stepResult, assertEqual);
-`,
+})(outputs, steps, params, stepResult, assertEqual);`,
         })
 
         // ---------- analyst (non-admin) ----------
@@ -122,12 +106,12 @@ CGHPSecFixtureA.prototype = {
             firstName: 'CGHP',
             lastName: 'Security Analyst',
             roles: [analystRole, SCRIPT_INCLUDE_ADMIN_ROLE],
+            fieldValues: {},
         })
 
         atf.server.runServerSideScript({
             $id: Now.ID['cghp_sec_analyst_checks'],
-            script: `
-(function(outputs, steps, params, stepResult, assertEqual) {
+            script: `(function(outputs, steps, params, stepResult, assertEqual) {
     var APP = '3ea29ff83b341b908d00512a85e45a8c';
     var got = {};
     if (gs.hasRole('admin')) { stepResult.setOutputMessage('runs as admin, not as the analyst'); return false; }
@@ -218,8 +202,7 @@ CGHPSecFixtureA.prototype = {
     assertEqual({ name: 'T2 script action not analysed', shouldbe: 0, value: got.sa_analysed });
     assertEqual({ name: 'T2 script action recorded no_access', shouldbe: 1, value: got.sa_no_access });
     return true;
-})(outputs, steps, params, stepResult, assertEqual);
-`,
+})(outputs, steps, params, stepResult, assertEqual);`,
         })
 
         // ---------- viewer ----------
@@ -228,12 +211,12 @@ CGHPSecFixtureA.prototype = {
             firstName: 'CGHP',
             lastName: 'Security Viewer',
             roles: [viewerRole],
+            fieldValues: {},
         })
 
         atf.server.runServerSideScript({
             $id: Now.ID['cghp_sec_viewer_checks'],
-            script: `
-(function(outputs, steps, params, stepResult, assertEqual) {
+            script: `(function(outputs, steps, params, stepResult, assertEqual) {
     var APP = '3ea29ff83b341b908d00512a85e45a8c';
     if (gs.hasRole('x_snc_code_graph_h.analyst')) { stepResult.setOutputMessage('viewer unexpectedly has analyst role'); return false; }
     var t = new x_snc_code_graph_h.CGHPAgentTools();
@@ -257,8 +240,7 @@ CGHPSecFixtureA.prototype = {
     assertEqual({ name: 'T8 viewer cannot decide jumps', shouldbe: false, value: got.decide_ok });
     assertEqual({ name: 'T8 viewer cannot cancel', shouldbe: false, value: got.cancel_ok });
     return true;
-})(outputs, steps, params, stepResult, assertEqual);
-`,
+})(outputs, steps, params, stepResult, assertEqual);`,
         })
     }
 )

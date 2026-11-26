@@ -16,6 +16,7 @@ export const x_snc_code_graph_h_rule = Table({
                 path: { label: 'Path', sequence: 20 },
                 runtime: { label: 'Runtime', sequence: 30 },
             },
+            maxLength: 40,
         }),
         default_severity: ChoiceColumn({
             label: 'Default Severity',
@@ -26,9 +27,28 @@ export const x_snc_code_graph_h_rule = Table({
                 low: { label: 'Low', sequence: 30 },
                 info: { label: 'Info', sequence: 40 },
             },
+            maxLength: 40,
         }),
         improvement_template: MultiLineTextColumn({ label: 'Improvement Template', maxLength: 8000 }),
-        active: BooleanColumn({ label: 'Active', default: true }),
+        active: BooleanColumn({ label: 'Active', default: true, maxLength: 40 }),
         catalogue_version: StringColumn({ label: 'Catalogue Version', maxLength: 40 }),
     },
+    actions: {
+        read: true,
+        update: true,
+        delete: false,
+        create: true,
+    },
+    allowClientScripts: true,
+    allowConfiguration: false,
+    allowNewFields: true,
+    allowUiActions: true,
+    allowWebServiceAccess: true,
+    index: [
+        {
+            name: 'index',
+            unique: true,
+            element: 'rule_id',
+        },
+    ],
 })

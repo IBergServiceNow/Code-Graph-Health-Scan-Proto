@@ -9,6 +9,7 @@ export const x_snc_code_graph_h_entry_point = Table({
             label: 'Analysis Request',
             referenceTable: 'x_snc_code_graph_h_request',
             mandatory: true,
+            maxLength: 32,
         }),
         field_name: StringColumn({ label: 'Field Name', maxLength: 80, mandatory: true }),
         function_name: StringColumn({ label: 'Function Name', maxLength: 200 }),
@@ -19,6 +20,7 @@ export const x_snc_code_graph_h_entry_point = Table({
                 server: { label: 'Server', sequence: 10 },
                 client: { label: 'Client', sequence: 20 },
             },
+            maxLength: 40,
         }),
         role: ChoiceColumn({
             label: 'Role',
@@ -27,7 +29,26 @@ export const x_snc_code_graph_h_entry_point = Table({
                 condition: { label: 'Condition', sequence: 10 },
                 body: { label: 'Body', sequence: 20 },
             },
+            maxLength: 40,
         }),
-        ep_order: IntegerColumn({ label: 'Order' }),
+        ep_order: IntegerColumn({ label: 'Order', maxLength: 40 }),
     },
+    actions: {
+        read: true,
+        update: true,
+        delete: false,
+        create: true,
+    },
+    allowClientScripts: true,
+    allowConfiguration: false,
+    allowNewFields: true,
+    allowUiActions: true,
+    allowWebServiceAccess: true,
+    index: [
+        {
+            name: 'index',
+            unique: false,
+            element: 'request',
+        },
+    ],
 })

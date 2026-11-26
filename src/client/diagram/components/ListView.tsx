@@ -4,6 +4,8 @@ import { GNode, GraphData, Selection } from '../types';
 import { GraphIndex } from '../model/indexer';
 import { kindLabel, SEV_SHORT, userMark, userMarkText } from '../model/constants';
 import { text } from '../../utils/fields';
+import { ArtefactTypeKey, typeForArtefact, typeForTable, typeInfo } from '../model/artefactTypes';
+import { TypeChip } from './TypeChip';
 
 interface Props {
   data: GraphData;
@@ -17,9 +19,11 @@ function NodeItem({ n, ix, onOpen }: { n: GNode; ix: GraphIndex; onOpen: Props['
   const trigs = ix.nodeTriggers.get(n.id) || [];
   const finds = ix.nodeFindings.get(n.id) || [];
   const sev = n.worst_severity ? ` \u00B7 ${SEV_SHORT[n.worst_severity]}` : '';
+  const lt = !n.artefact_id ? typeInfo(typeForTable(n.artefact_table)) : null;
+  const typeTxt = lt ? ` [${lt.label}]` : '';
   return (
     <li>
-      <Button variant="tertiary" size="sm" label={`${kindLabel(n.kind)}: ${n.label}${n.entry ? ' (entry)' : ''}${n.user_added ? ' (added by user)' : ''}${sev}`}
+      <Button variant="tertiary" size="sm" label={`${kindLabel(n.kind)}: ${n.label}${typeTxt}${n.entry ? ' (entry)' : ''}${n.user_added ? ' (added by user)' : ''}${sev}`}
         onClicked={() => onOpen({ type: 'node', id: n.id })} />
       {outs.length || trigs.length || finds.length ? (
         <ul className="dg-list__sub">
@@ -46,17 +50,20 @@ function NodeItem({ n, ix, onOpen }: { n: GNode; ix: GraphIndex; onOpen: Props['
 }
 
 export function ListView({ data, ix, visible, onOpen }: Props) {
-  const groups: { id: string; name: string; nodes: GNode[] }[] = data.artefacts.map(a => ({
-    id: a.id, name: a.name, nodes: (ix.artefactNodes.get(a.id) || []).filter(visible)
+  const groups: { id: string; name: string; type: ArtefactTypeKey | null; nodes: GNode[] }[] = data.artefacts.map(a => ({
+    id: a.id, name: a.name, type: typeForArtefact(a), nodes: (ix.artefactNodes.get(a.id) || []).filter(visible)
   }));
   const loose = data.nodes.filter(n => !n.artefact_id && visible(n));
-  if (loose.length) groups.push({ id: '_other', name: 'Outside analysed artefacts', nodes: loose });
+  if (loose.length) groups.push({ id: '_other', name: 'Outside analysed artefacts', type: null, nodes: loose });
   return (
     <section className="dg-list" aria-label="Graph as list">
       <ul className="dg-list__root">
         {groups.filter(g => g.nodes.length).map(g => (
           <li key={g.id}>
-            <h3 className="dg-h3">{`${g.name} (${g.nodes.length})`}</h3>
+            <h3 className="dg-h3 dg-type">
+              <TypeChip type={g.type} />
+              <span>{`${typeInfo(g.type) ? '[' + typeInfo(g.type)!.label + '] ' : ''}${g.name} (${g.nodes.length})`}</span>
+            </h3>
             <ul className="dg-list__nodes">
               {g.nodes.map(n => <NodeItem key={n.id} n={n} ix={ix} onOpen={onOpen} />)}
             </ul>

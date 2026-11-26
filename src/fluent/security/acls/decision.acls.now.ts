@@ -12,6 +12,7 @@ export const decisionReadAcl = Acl({
     roles: [viewerRole],
     script: `answer = new x_snc_code_graph_h.CGHPSecurity().canSeeDecision(current);`,
     description: 'Viewers can read finding decisions of teams they belong to; admins see all.',
+    localOrExisting: 'Existing',
 })
 
 export const decisionCreateAcl = Acl({
@@ -22,6 +23,7 @@ export const decisionCreateAcl = Acl({
     roles: [leadRole],
     script: EDIT_SCRIPT,
     description: 'Leads can record finding decisions for teams they belong to; admins for any team.',
+    localOrExisting: 'Existing',
 })
 
 export const decisionWriteAcl = Acl({
@@ -32,6 +34,7 @@ export const decisionWriteAcl = Acl({
     roles: [leadRole],
     script: EDIT_SCRIPT,
     description: 'Leads can update finding decisions for teams they belong to; admins for any team.',
+    localOrExisting: 'Existing',
 })
 
 export const decisionDeleteAcl = Acl({
@@ -41,4 +44,5 @@ export const decisionDeleteAcl = Acl({
     operation: 'delete',
     roles: [adminRole],
     description: 'Only application admins can delete finding decisions.',
+    localOrExisting: 'Existing',
 })

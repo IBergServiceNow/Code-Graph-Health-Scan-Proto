@@ -15,13 +15,14 @@ Form({
                         { field: 'status', type: 'table_field' },
                         { field: 'variant', type: 'table_field' },
                         { field: 'generated_on', type: 'table_field' },
-                    ],
-                },
-                {
-                    layout: 'one-column',
-                    elements: [
-                        { field: 'content', type: 'table_field' },
-                        { field: 'graph_snapshot', type: 'table_field' },
+                        {
+                            field: 'content',
+                            type: 'table_field',
+                        },
+                        {
+                            field: 'graph_snapshot',
+                            type: 'table_field',
+                        },
                     ],
                 },
             ],

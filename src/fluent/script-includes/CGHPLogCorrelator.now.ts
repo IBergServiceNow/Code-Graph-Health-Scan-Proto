@@ -11,4 +11,5 @@ export const CGHPLogCorrelator = ScriptInclude({
     accessibleFrom: 'package_private',
     clientCallable: false,
     active: true,
+    mobileCallable: false,
 })

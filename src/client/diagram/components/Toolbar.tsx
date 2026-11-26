@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Tabs } from '@servicenow/react-components/Tabs';
 import { Select } from '@servicenow/react-components/Select';
 import { Checkbox } from '@servicenow/react-components/Checkbox';
@@ -6,11 +6,15 @@ import { Toggle } from '@servicenow/react-components/Toggle';
 import { Button } from '@servicenow/react-components/Button';
 import { Options, SeverityFilter, ViewMode } from '../types';
 import { LEAF_KINDS } from '../model/constants';
+import { ArtefactType } from '../model/artefactTypes';
+import { TypeTag } from './TypeChip';
 
 interface Props {
   opt: Options;
   onChange: (patch: Partial<Options>) => void;
   onZoom: (type: 'in' | 'out' | 'fit') => void;
+  /** Artefact types present in the graph (legend). */
+  types?: ArtefactType[];
 }
 
 const VIEWS = [
@@ -32,7 +36,8 @@ export function eventValue(e: any): any {
   return d.payload && d.payload.value !== undefined ? d.payload.value : d.value;
 }
 
-export function Toolbar({ opt, onChange, onZoom }: Props) {
+export function Toolbar({ opt, onChange, onZoom, types = [] }: Props) {
+  const [legend, setLegend] = useState(true);
   return (
     <section className="dg-toolbar" aria-label="Diagram controls">
       <div className="dg-toolbar__row">
@@ -63,7 +68,19 @@ export function Toolbar({ opt, onChange, onZoom }: Props) {
           onCheckedSet={e => onChange({ showRuntime: !!eventValue(e) })} />
         <Toggle label="List view" size="sm" checked={opt.listView} manageChecked
           onCheckedSet={e => onChange({ listView: !!eventValue(e) })} />
+        {types.length ? (
+          <Toggle label="Type legend" size="sm" checked={legend} manageChecked
+            onCheckedSet={e => setLegend(!!eventValue(e))} />
+        ) : null}
       </div>
+      {types.length && legend ? (
+        <div className="dg-toolbar__row dg-typelegend">
+          <span className="dg-typelegend__title" id="dg-typelegend-title">Artefact types</span>
+          <ul className="dg-typelegend__list" aria-labelledby="dg-typelegend-title">
+            {types.map(t => <li key={t.key}><TypeTag type={t.key} /></li>)}
+          </ul>
+        </div>
+      ) : null}
     </section>
   );
 }

@@ -7,6 +7,7 @@ import { readUrl, setTitle, writeUrl } from './diagram/urlState';
 import { buildGraph } from './diagram/model/viewModel';
 import { computeLayout } from './diagram/model/layout';
 import { indexGraph } from './diagram/model/indexer';
+import { typesPresent } from './diagram/model/artefactTypes';
 import { Header } from './diagram/components/Header';
 import { Toolbar } from './diagram/components/Toolbar';
 import { Canvas, ZoomCommand } from './diagram/components/Canvas';
@@ -69,6 +70,7 @@ export default function App() {
   }, [sel, close]);
 
   const ix = useMemo(() => (data ? indexGraph(data) : null), [data]);
+  const types = useMemo(() => (data ? typesPresent(data) : []), [data]);
   const vgraph = useMemo(() => (data ? buildGraph(data, opt) : null),
     [data, opt.view, opt.severity, opt.leaves]);
   const layout = useMemo(() => (vgraph ? computeLayout(vgraph, opt.showRuntime) : null), [vgraph, opt.showRuntime]);
@@ -102,7 +104,7 @@ export default function App() {
             text={noRun ? 'Start an analysis on the request to build its code graph.' : 'This run produced no nodes to display.'} />
         ) : (
           <>
-            <Toolbar opt={opt} onChange={change} onZoom={type => setCmd(c => ({ type, n: c.n + 1 }))} />
+            <Toolbar opt={opt} onChange={change} types={types} onZoom={type => setCmd(c => ({ type, n: c.n + 1 }))} />
             <div className={'dg-main' + (sel ? ' dg-main--panel' : '')}>
               {opt.listView ? (
                 <ListView data={data} ix={ix} visible={visible} onOpen={open} />

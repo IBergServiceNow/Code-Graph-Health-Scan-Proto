@@ -10,6 +10,7 @@ export const jumpReadAcl = Acl({
     roles: [viewerRole],
     script: `answer = new x_snc_code_graph_h.CGHPSecurity().canSeeChildOfRun(current);`,
     description: 'Viewers can read graph jumps of runs visible to their team.',
+    localOrExisting: 'Existing',
 })
 
 export const jumpCreateAcl = Acl({
@@ -19,6 +20,7 @@ export const jumpCreateAcl = Acl({
     operation: 'create',
     roles: [adminRole],
     description: 'Jumps are engine-owned (written by server code); interactive create limited to admins.',
+    localOrExisting: 'Existing',
 })
 
 export const jumpWriteAcl = Acl({
@@ -30,6 +32,7 @@ export const jumpWriteAcl = Acl({
     script: `answer = false;`,
     adminOverrides: false,
     description: 'Engine-owned record: written by server code only (S3).',
+    localOrExisting: 'Existing',
 })
 
 export const jumpDeleteAcl = Acl({
@@ -39,4 +42,5 @@ export const jumpDeleteAcl = Acl({
     operation: 'delete',
     roles: [adminRole],
     description: 'Only application admins can delete jumps.',
+    localOrExisting: 'Existing',
 })

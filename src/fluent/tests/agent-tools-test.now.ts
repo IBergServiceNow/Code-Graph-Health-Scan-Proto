@@ -26,20 +26,8 @@ Test(
                 active: true,
                 client_callable: false,
                 sys_scope: '3ea29ff83b341b908d00512a85e45a8c',
-                script: `var CGHPAgentFixture = Class.create();
-CGHPAgentFixture.prototype = {
-  initialize: function() {},
-  canSeeRequest: function() {
-    var g = new GlideRecord('x_snc_code_graph_h_rule');
-    g.addQuery('active', true);
-    g.setLimit(1);
-    g.query();
-    return g.hasNext();
-  },
-  type: 'CGHPAgentFixture'
-};`,
+                script: 'var CGHPAgentFixture ',
             },
-            assert: 'record_successfully_inserted',
         })
 
         atf.server.createUser({
@@ -47,12 +35,12 @@ CGHPAgentFixture.prototype = {
             firstName: 'CGHP',
             lastName: 'Agent Tools Test',
             roles: [analystRole, SCRIPT_INCLUDE_ADMIN_ROLE],
+            fieldValues: {},
         })
 
         atf.server.runServerSideScript({
             $id: Now.ID['cghp_at_sequence'],
-            script: `
-(function(outputs, steps, params, stepResult, assertEqual) {
+            script: `(function(outputs, steps, params, stepResult, assertEqual) {
     /* Leftover guard: a fixture left behind by an earlier run (ATF rollback failure) would be resolved by name */
     var LEFTOVER_SI = ['CGHPAgentFixture'];
     for (var lfi = 0; lfi < LEFTOVER_SI.length; lfi++) {
@@ -210,8 +198,7 @@ CGHPAgentFixture.prototype = {
     assertEqual({ name: 'settings snapshot traced', shouldbe: 1, value: snaps });
     assertEqual({ name: 'mode choice traced', shouldbe: 1, value: mode });
     return true;
-})(outputs, steps, params, stepResult, assertEqual);
-`,
+})(outputs, steps, params, stepResult, assertEqual);`,
         })
     }
 )

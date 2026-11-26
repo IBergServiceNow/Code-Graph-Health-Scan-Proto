@@ -12,6 +12,7 @@ export const entryPointCreateAcl = Acl({
     roles: [analystRole],
     script: EDIT_SCRIPT,
     description: 'Analysts can add entry points only while the parent request is draft and editable by them.',
+    localOrExisting: 'Existing',
 })
 
 export const entryPointReadAcl = Acl({
@@ -22,6 +23,7 @@ export const entryPointReadAcl = Acl({
     roles: [viewerRole],
     script: `answer = new x_snc_code_graph_h.CGHPSecurity().canSeeRequest(current.request);`,
     description: 'Viewers can read entry points of requests visible to their team.',
+    localOrExisting: 'Existing',
 })
 
 export const entryPointWriteAcl = Acl({
@@ -32,6 +34,7 @@ export const entryPointWriteAcl = Acl({
     roles: [analystRole],
     script: EDIT_SCRIPT,
     description: 'Analysts can edit entry points only while the parent request is draft and editable by them.',
+    localOrExisting: 'Existing',
 })
 
 export const entryPointDeleteAcl = Acl({
@@ -42,4 +45,5 @@ export const entryPointDeleteAcl = Acl({
     roles: [analystRole],
     script: EDIT_SCRIPT,
     description: 'Analysts can remove entry points only while the parent request is draft and editable by them.',
+    localOrExisting: 'Existing',
 })

@@ -26,24 +26,8 @@ Test(
                 active: true,
                 client_callable: false,
                 sys_scope: '3ea29ff83b341b908d00512a85e45a8c',
-                script: `var CGHPLogFixture = Class.create();
-CGHPLogFixture.prototype = {
-  initialize: function() {},
-  work: function() {
-    var g = new GlideRecord('x_snc_code_graph_h_app_team');
-    g.addQuery('active', true);
-    g.setLimit(10);
-    g.query();
-    while (g.next()) {
-      var r = new GlideRecord('x_snc_code_graph_h_rule');
-      r.get(g.getValue('team'));
-    }
-    return true;
-  },
-  type: 'CGHPLogFixture'
-};`,
+                script: 'var CGHPLogFixture ',
             },
-            assert: 'record_successfully_inserted',
         })
 
         // Log tables mark these columns read-only in the dictionary, so security is not enforced
@@ -61,7 +45,6 @@ CGHPLogFixture.prototype = {
                 count: 40,
             },
             enforceSecurity: false,
-            assert: 'record_successfully_inserted',
         })
 
         atf.server.recordInsert({
@@ -70,13 +53,12 @@ CGHPLogFixture.prototype = {
             fieldValues: {
                 script_artifact_table: 'sys_script_include',
                 script_artifact: si.record_id,
-                level: '2',
+                level: 2,
                 message: 'CGHP log fixture error',
                 source: 'CGHPLogFixture',
                 sys_scope: '3ea29ff83b341b908d00512a85e45a8c',
             },
             enforceSecurity: false,
-            assert: 'record_successfully_inserted',
         })
 
         // Transactions are read through the admin-created Global bridge global.CGHPTxnMetrics.
@@ -92,7 +74,6 @@ CGHPLogFixture.prototype = {
                 sql_time: 300,
             },
             enforceSecurity: false,
-            assert: 'record_successfully_inserted',
         })
 
         // ---------- analyst (non-admin) ----------
@@ -101,12 +82,12 @@ CGHPLogFixture.prototype = {
             firstName: 'CGHP',
             lastName: 'Log Correlation Test',
             roles: [analystRole, SCRIPT_INCLUDE_ADMIN_ROLE],
+            fieldValues: {},
         })
 
         atf.server.runServerSideScript({
             $id: Now.ID['cghp_lc_sequence'],
-            script: `
-(function(outputs, steps, params, stepResult, assertEqual) {
+            script: `(function(outputs, steps, params, stepResult, assertEqual) {
     /* Leftover guard: a fixture left behind by an earlier run (ATF rollback failure) would be resolved by name */
     var LEFTOVER_SI = ['CGHPLogFixture'];
     for (var lfi = 0; lfi < LEFTOVER_SI.length; lfi++) {
@@ -307,8 +288,7 @@ CGHPLogFixture.prototype = {
     assertEqual({ name: 'f) top finding confirmed', shouldbe: 'confirmed', value: got.top_status });
     assertEqual({ name: 'property restored', shouldbe: 'false', value: got.prop_restored });
     return true;
-})(outputs, steps, params, stepResult, assertEqual);
-`,
+})(outputs, steps, params, stepResult, assertEqual);`,
         })
     }
 )

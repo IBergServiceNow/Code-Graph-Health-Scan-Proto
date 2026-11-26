@@ -1,5 +1,5 @@
 import '@servicenow/sdk/global'
-import { Record } from '@servicenow/sdk/core'
+import { Record, default_view } from '@servicenow/sdk/core'
 
 // Related lists (end-of-form) on the default view. Implicit relationships via reference fields.
 
@@ -7,7 +7,13 @@ import { Record } from '@servicenow/sdk/core'
 const requestRelatedList = Record({
     $id: Now.ID['x_snc_code_graph_h_request_related_list'],
     table: 'sys_ui_related_list',
-    data: { name: 'x_snc_code_graph_h_request', view: 'Default view' },
+    data: {
+        name: 'x_snc_code_graph_h_request',
+        view: default_view,
+        calculated_name: 'Analysis Request - Default view',
+        sys_domain: 'global',
+        sys_domain_path: '/',
+    },
 })
 
 Record({
@@ -35,7 +41,13 @@ Record({
 const runRelatedList = Record({
     $id: Now.ID['x_snc_code_graph_h_run_related_list'],
     table: 'sys_ui_related_list',
-    data: { name: 'x_snc_code_graph_h_run', view: 'Default view' },
+    data: {
+        name: 'x_snc_code_graph_h_run',
+        view: default_view,
+        calculated_name: 'Analysis Run - Default view',
+        sys_domain: 'global',
+        sys_domain_path: '/',
+    },
 })
 
 Record({
@@ -78,7 +90,13 @@ Record({
 const triggerRelatedList = Record({
     $id: Now.ID['x_snc_code_graph_h_trigger_related_list'],
     table: 'sys_ui_related_list',
-    data: { name: 'x_snc_code_graph_h_trigger', view: 'Default view' },
+    data: {
+        name: 'x_snc_code_graph_h_trigger',
+        view: default_view,
+        calculated_name: 'Trigger Point - Default view',
+        sys_domain: 'global',
+        sys_domain_path: '/',
+    },
 })
 
 Record({
@@ -96,7 +114,13 @@ Record({
 const nodeRelatedList = Record({
     $id: Now.ID['x_snc_code_graph_h_node_related_list'],
     table: 'sys_ui_related_list',
-    data: { name: 'x_snc_code_graph_h_node', view: 'Default view' },
+    data: {
+        name: 'x_snc_code_graph_h_node',
+        view: default_view,
+        calculated_name: 'Graph Node - Default view',
+        sys_domain: 'global',
+        sys_domain_path: '/',
+    },
 })
 
 Record({

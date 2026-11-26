@@ -15,6 +15,8 @@ export interface GNode {
   node_type: string;
   label: string;
   artefact_name?: string;
+  /** Artefact table of the node (also set for leaves such as boundary nodes). */
+  artefact_table?: string;
   field_name?: string;
   line_start?: number | null;
   line_end?: number | null;
@@ -84,6 +86,7 @@ export interface GFinding {
 export interface GArtefact {
   id: string;
   name: string;
+  table?: string;
   type?: string;
   type_label?: string;
   scope_name?: string;

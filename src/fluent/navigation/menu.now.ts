@@ -9,6 +9,7 @@ export const codeGraphMenu = ApplicationMenu({
     description: 'Prototype (iteration 1) of Code Graph Health Scan',
     roles: [viewerRole],
     active: true,
+    category: '',
 })
 
 Record({
@@ -22,6 +23,12 @@ Record({
         roles: ['x_snc_code_graph_h.viewer'],
         active: true,
         order: 100,
+        mobile_view_name: 'Mobile',
+        override_menu_roles: false,
+        require_confirmation: true,
+        sys_domain: 'global',
+        sys_domain_path: '/',
+        uncancelable: false,
     },
 })
 
@@ -36,6 +43,12 @@ Record({
         roles: ['x_snc_code_graph_h.analyst'],
         active: true,
         order: 200,
+        mobile_view_name: 'Mobile',
+        override_menu_roles: false,
+        require_confirmation: true,
+        sys_domain: 'global',
+        sys_domain_path: '/',
+        uncancelable: false,
     },
 })
 
@@ -50,6 +63,12 @@ Record({
         roles: ['x_snc_code_graph_h.viewer'],
         active: true,
         order: 300,
+        mobile_view_name: 'Mobile',
+        override_menu_roles: false,
+        require_confirmation: true,
+        sys_domain: 'global',
+        sys_domain_path: '/',
+        uncancelable: false,
     },
 })
 
@@ -64,6 +83,12 @@ Record({
         roles: ['x_snc_code_graph_h.viewer'],
         active: true,
         order: 400,
+        mobile_view_name: 'Mobile',
+        override_menu_roles: false,
+        require_confirmation: true,
+        sys_domain: 'global',
+        sys_domain_path: '/',
+        uncancelable: false,
     },
 })
 
@@ -78,6 +103,12 @@ Record({
         roles: ['x_snc_code_graph_h.viewer'],
         active: true,
         order: 500,
+        mobile_view_name: 'Mobile',
+        override_menu_roles: false,
+        require_confirmation: true,
+        sys_domain: 'global',
+        sys_domain_path: '/',
+        uncancelable: false,
     },
 })
 
@@ -94,6 +125,12 @@ Record({
         roles: ['x_snc_code_graph_h.viewer'],
         active: true,
         order: 550,
+        mobile_view_name: 'Mobile',
+        override_menu_roles: false,
+        require_confirmation: true,
+        sys_domain: 'global',
+        sys_domain_path: '/',
+        uncancelable: false,
     },
 })
 
@@ -107,6 +144,12 @@ Record({
         roles: ['x_snc_code_graph_h.lead'],
         active: true,
         order: 600,
+        mobile_view_name: 'Mobile',
+        override_menu_roles: false,
+        require_confirmation: true,
+        sys_domain: 'global',
+        sys_domain_path: '/',
+        uncancelable: false,
     },
 })
 
@@ -121,6 +164,12 @@ Record({
         roles: ['x_snc_code_graph_h.lead'],
         active: true,
         order: 700,
+        mobile_view_name: 'Mobile',
+        override_menu_roles: false,
+        require_confirmation: true,
+        sys_domain: 'global',
+        sys_domain_path: '/',
+        uncancelable: false,
     },
 })
 
@@ -135,6 +184,12 @@ Record({
         roles: ['x_snc_code_graph_h.admin'],
         active: true,
         order: 800,
+        mobile_view_name: 'Mobile',
+        override_menu_roles: false,
+        require_confirmation: true,
+        sys_domain: 'global',
+        sys_domain_path: '/',
+        uncancelable: false,
     },
 })
 
@@ -149,6 +204,12 @@ Record({
         roles: ['x_snc_code_graph_h.admin'],
         active: true,
         order: 900,
+        mobile_view_name: 'Mobile',
+        override_menu_roles: false,
+        require_confirmation: true,
+        sys_domain: 'global',
+        sys_domain_path: '/',
+        uncancelable: false,
     },
 })
 
@@ -163,6 +224,12 @@ Record({
         roles: ['x_snc_code_graph_h.admin'],
         active: true,
         order: 1000,
+        mobile_view_name: 'Mobile',
+        override_menu_roles: false,
+        require_confirmation: true,
+        sys_domain: 'global',
+        sys_domain_path: '/',
+        uncancelable: false,
     },
 })
 
@@ -179,6 +246,12 @@ Record({
         roles: ['x_snc_code_graph_h.lead'],
         active: true,
         order: 750,
+        mobile_view_name: 'Mobile',
+        override_menu_roles: false,
+        require_confirmation: true,
+        sys_domain: 'global',
+        sys_domain_path: '/',
+        uncancelable: false,
     },
 })
 
@@ -194,5 +267,11 @@ Record({
         roles: ['x_snc_code_graph_h.admin'],
         active: true,
         order: 1100,
+        mobile_view_name: 'Mobile',
+        override_menu_roles: false,
+        require_confirmation: true,
+        sys_domain: 'global',
+        sys_domain_path: '/',
+        uncancelable: false,
     },
 })

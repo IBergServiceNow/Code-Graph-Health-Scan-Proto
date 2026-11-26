@@ -9,6 +9,7 @@ export const appTeamReadAcl = Acl({
     operation: 'read',
     roles: [viewerRole],
     description: 'All application users (viewer and above) can read application-to-team mappings.',
+    localOrExisting: 'Existing',
 })
 
 export const appTeamCreateAcl = Acl({
@@ -18,6 +19,7 @@ export const appTeamCreateAcl = Acl({
     operation: 'create',
     roles: [adminRole],
     description: 'Only application admins can create application-to-team mappings.',
+    localOrExisting: 'Existing',
 })
 
 export const appTeamWriteAcl = Acl({
@@ -27,6 +29,7 @@ export const appTeamWriteAcl = Acl({
     operation: 'write',
     roles: [adminRole],
     description: 'Only application admins can edit application-to-team mappings.',
+    localOrExisting: 'Existing',
 })
 
 export const appTeamDeleteAcl = Acl({
@@ -36,4 +39,5 @@ export const appTeamDeleteAcl = Acl({
     operation: 'delete',
     roles: [adminRole],
     description: 'Only application admins can delete application-to-team mappings.',
+    localOrExisting: 'Existing',
 })

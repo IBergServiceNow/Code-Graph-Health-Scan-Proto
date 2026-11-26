@@ -6,12 +6,19 @@ import { GraphIndex } from '../model/indexer';
 import { brCount, kindLabel, runtimeText, userMark, userMarkText } from '../model/constants';
 import { Code, Facts, FindingList } from './Findings';
 import { text } from '../../utils/fields';
+import { ArtefactTypeKey, typeForArtefact, typeForNode } from '../model/artefactTypes';
+import { TypeTag } from './TypeChip';
 
 interface Props {
   sel: Exclude<Selection, null>;
   ix: GraphIndex;
   onSelect: (s: Selection) => void;
   onClose: () => void;
+}
+
+function TypeLine({ type }: { type: ArtefactTypeKey | null }) {
+  if (!type) return null;
+  return <p className="dg-typeline"><span className="dg-typeline__k">Type:</span> <TypeTag type={type} /></p>;
 }
 
 function nodeName(ix: GraphIndex, id: string | null) {
@@ -44,7 +51,8 @@ function NodeBody({ id, ix, onSelect }: { id: string; ix: GraphIndex; onSelect: 
     return (
       <>
         <h2 className="dg-h2">{text(a ? a.name : id)}</h2>
-        <Facts rows={[['Type', a && (a.type_label || a.type)], ['Scope', a && a.scope_name], ['In scope', a && a.in_scope], ['Functions', members.length]]} />
+        <TypeLine type={typeForArtefact(a) || 'other'} />
+        <Facts rows={[['Scope', a && a.scope_name], ['In scope', a && a.in_scope], ['Functions', members.length]]} />
         <ul className="dg-plain">
           {members.map(m => (
             <li key={m.id}><Button variant="tertiary" size="sm" label={m.label} onClicked={() => onSelect({ type: 'node', id: m.id })} /></li>
@@ -64,6 +72,7 @@ function NodeBody({ id, ix, onSelect }: { id: string; ix: GraphIndex; onSelect: 
     <>
       <h2 className="dg-h2">{text(n.label)}</h2>
       {nodeMark ? <p className="dg-note">{userMarkText(nodeMark)}</p> : null}
+      <TypeLine type={typeForNode(n, ix.artefacts)} />
       <Facts rows={[['Artefact', n.artefact_name], ['Lines', lines], ['Kind', kindLabel(n.kind)], ['Node type', n.node_type], ['Depth', n.depth], ['Entry', !!n.entry]]} />
       <section className="dg-section">
         <h3 className="dg-h3">Findings</h3>

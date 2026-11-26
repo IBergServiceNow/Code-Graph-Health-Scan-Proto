@@ -11,4 +11,5 @@ export const CGHPSettings = ScriptInclude({
     accessibleFrom: 'package_private',
     clientCallable: false,
     active: true,
+    mobileCallable: false,
 })

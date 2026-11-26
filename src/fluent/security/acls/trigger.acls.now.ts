@@ -10,6 +10,7 @@ export const triggerReadAcl = Acl({
     roles: [viewerRole],
     script: `answer = new x_snc_code_graph_h.CGHPSecurity().canSeeChildOfRun(current);`,
     description: 'Viewers can read trigger points of runs visible to their team.',
+    localOrExisting: 'Existing',
 })
 
 export const triggerCreateAcl = Acl({
@@ -19,6 +20,7 @@ export const triggerCreateAcl = Acl({
     operation: 'create',
     roles: [adminRole],
     description: 'Trigger points are engine-owned (written by server code); interactive create limited to admins.',
+    localOrExisting: 'Existing',
 })
 
 export const triggerWriteAcl = Acl({
@@ -30,6 +32,7 @@ export const triggerWriteAcl = Acl({
     script: `answer = false;`,
     adminOverrides: false,
     description: 'Engine-owned record: written by server code only (S3).',
+    localOrExisting: 'Existing',
 })
 
 export const triggerDeleteAcl = Acl({
@@ -39,4 +42,5 @@ export const triggerDeleteAcl = Acl({
     operation: 'delete',
     roles: [adminRole],
     description: 'Only application admins can delete trigger points.',
+    localOrExisting: 'Existing',
 })

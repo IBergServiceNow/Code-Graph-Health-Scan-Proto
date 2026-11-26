@@ -9,6 +9,7 @@ export const ruleReadAcl = Acl({
     operation: 'read',
     roles: [viewerRole],
     description: 'All application users (viewer and above) can read the rule catalogue.',
+    localOrExisting: 'Existing',
 })
 
 export const ruleCreateAcl = Acl({
@@ -18,6 +19,7 @@ export const ruleCreateAcl = Acl({
     operation: 'create',
     roles: [adminRole],
     description: 'Only application admins can add rules to the catalogue.',
+    localOrExisting: 'Existing',
 })
 
 export const ruleWriteAcl = Acl({
@@ -27,6 +29,7 @@ export const ruleWriteAcl = Acl({
     operation: 'write',
     roles: [adminRole],
     description: 'Only application admins can edit catalogue rules.',
+    localOrExisting: 'Existing',
 })
 
 export const ruleDeleteAcl = Acl({
@@ -36,4 +39,5 @@ export const ruleDeleteAcl = Acl({
     operation: 'delete',
     roles: [adminRole],
     description: 'Only application admins can delete catalogue rules.',
+    localOrExisting: 'Existing',
 })

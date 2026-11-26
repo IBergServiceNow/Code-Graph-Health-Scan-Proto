@@ -32,6 +32,7 @@ UiAction({
     var w = window.open(url, '_blank');
     if (w) w.opener = null;
 }`,
+    messages: [],
 })
 
 UiAction({
@@ -67,6 +68,7 @@ UiAction({
     var w = window.open(url, '_blank');
     if (w) w.opener = null;
 }`,
+    messages: [],
 })
 
 UiAction({
@@ -116,4 +118,5 @@ UiAction({
         }
     });
 }`,
+    messages: [],
 })

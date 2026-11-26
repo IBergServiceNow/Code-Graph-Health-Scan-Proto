@@ -10,6 +10,7 @@ export const evidenceReadAcl = Acl({
     roles: [viewerRole],
     script: `answer = new x_snc_code_graph_h.CGHPSecurity().canSeeChildOfRun(current);`,
     description: 'Viewers can read runtime evidence of runs visible to their team (masked sample excluded).',
+    localOrExisting: 'Existing',
 })
 
 export const evidenceCreateAcl = Acl({
@@ -19,6 +20,7 @@ export const evidenceCreateAcl = Acl({
     operation: 'create',
     roles: [adminRole],
     description: 'Runtime evidence is engine-owned (written by server code); interactive create limited to admins.',
+    localOrExisting: 'Existing',
 })
 
 export const evidenceWriteAcl = Acl({
@@ -30,6 +32,7 @@ export const evidenceWriteAcl = Acl({
     script: `answer = false;`,
     adminOverrides: false,
     description: 'Engine-owned record: written by server code only (S3).',
+    localOrExisting: 'Existing',
 })
 
 export const evidenceDeleteAcl = Acl({
@@ -39,6 +42,7 @@ export const evidenceDeleteAcl = Acl({
     operation: 'delete',
     roles: [adminRole],
     description: 'Only application admins can delete runtime evidence.',
+    localOrExisting: 'Existing',
 })
 
 export const evidenceMaskedSampleReadAcl = Acl({
@@ -49,4 +53,5 @@ export const evidenceMaskedSampleReadAcl = Acl({
     operation: 'read',
     roles: [adminRole],
     description: 'Masked log samples are visible to application admins only.',
+    localOrExisting: 'Existing',
 })

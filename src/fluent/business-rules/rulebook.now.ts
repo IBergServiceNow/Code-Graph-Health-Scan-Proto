@@ -7,7 +7,7 @@ export const entryPointRulebookRule = BusinessRule({
     name: 'CGHP Entry Point Rulebook',
     table: 'x_snc_code_graph_h_entry_point',
     when: 'before',
-    action: ['insert', 'update'],
+    action: ['update', 'insert'],
     order: 100,
     active: true,
     description:
@@ -49,7 +49,7 @@ export const requestStateSyncRule = BusinessRule({
     name: 'CGHP Request State Sync',
     table: 'x_snc_code_graph_h_request',
     when: 'before',
-    action: ['insert', 'update'],
+    action: ['update', 'insert'],
     order: 200,
     active: true,
     description:

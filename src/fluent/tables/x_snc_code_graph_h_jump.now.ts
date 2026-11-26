@@ -8,8 +8,9 @@ export const x_snc_code_graph_h_jump = Table({
             label: 'Analysis Run',
             referenceTable: 'x_snc_code_graph_h_run',
             mandatory: true,
+            maxLength: 32,
         }),
-        sequence: IntegerColumn({ label: 'Sequence' }),
+        sequence: IntegerColumn({ label: 'Sequence', maxLength: 40 }),
         kind: ChoiceColumn({
             label: 'Kind',
             dropdown: 'dropdown_with_none',
@@ -20,11 +21,12 @@ export const x_snc_code_graph_h_jump = Table({
                 unresolved: { label: 'Unresolved', sequence: 40 },
                 revisit: { label: 'Revisit', sequence: 50 },
             },
+            maxLength: 40,
         }),
-        from_node: ReferenceColumn({ label: 'From Node', referenceTable: 'x_snc_code_graph_h_node' }),
-        to_node: ReferenceColumn({ label: 'To Node', referenceTable: 'x_snc_code_graph_h_node' }),
+        from_node: ReferenceColumn({ label: 'From Node', referenceTable: 'x_snc_code_graph_h_node', maxLength: 32 }),
+        to_node: ReferenceColumn({ label: 'To Node', referenceTable: 'x_snc_code_graph_h_node', maxLength: 32 }),
         call_expression: StringColumn({ label: 'Call Expression', maxLength: 1000 }),
-        line: IntegerColumn({ label: 'Line' }),
+        line: IntegerColumn({ label: 'Line', maxLength: 40 }),
         link_type: ChoiceColumn({
             label: 'Link Type',
             dropdown: 'dropdown_with_none',
@@ -36,6 +38,7 @@ export const x_snc_code_graph_h_jump = Table({
                 flow: { label: 'Flow', sequence: 50 },
                 rest: { label: 'REST', sequence: 60 },
             },
+            maxLength: 40,
         }),
         reachability: ChoiceColumn({
             label: 'Reachability',
@@ -45,6 +48,7 @@ export const x_snc_code_graph_h_jump = Table({
                 conditional: { label: 'Conditional', sequence: 20 },
                 user_asserted: { label: 'User Asserted', sequence: 30 },
             },
+            maxLength: 40,
         }),
         condition_text: StringColumn({ label: 'Condition Text', maxLength: 1000 }),
         mode_at_jump: ChoiceColumn({
@@ -54,6 +58,7 @@ export const x_snc_code_graph_h_jump = Table({
                 narrated: { label: 'Narrated', sequence: 10 },
                 step_through: { label: 'Step Through', sequence: 20 },
             },
+            maxLength: 40,
         }),
         decision: ChoiceColumn({
             label: 'Decision',
@@ -65,6 +70,7 @@ export const x_snc_code_graph_h_jump = Table({
                 user_add: { label: 'User Add', sequence: 40 },
                 user_asserted: { label: 'User Asserted', sequence: 50 },
             },
+            maxLength: 40,
         }),
         status: ChoiceColumn({
             label: 'Status',
@@ -74,6 +80,35 @@ export const x_snc_code_graph_h_jump = Table({
                 skipped: { label: 'Skipped', sequence: 20 },
                 pending_user: { label: 'Pending User', sequence: 30 },
             },
+            maxLength: 40,
         }),
     },
+    actions: {
+        read: true,
+        update: true,
+        delete: false,
+        create: true,
+    },
+    allowClientScripts: true,
+    allowConfiguration: false,
+    allowNewFields: true,
+    allowUiActions: true,
+    allowWebServiceAccess: true,
+    index: [
+        {
+            name: 'index',
+            unique: false,
+            element: 'from_node',
+        },
+        {
+            name: 'index2',
+            unique: false,
+            element: 'run',
+        },
+        {
+            name: 'index3',
+            unique: false,
+            element: 'to_node',
+        },
+    ],
 })

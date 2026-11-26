@@ -16,8 +16,9 @@ export const x_snc_code_graph_h_report = Table({
             label: 'Analysis Run',
             referenceTable: 'x_snc_code_graph_h_run',
             mandatory: true,
+            maxLength: 32,
         }),
-        version: IntegerColumn({ label: 'Version' }),
+        version: IntegerColumn({ label: 'Version', maxLength: 40 }),
         status: ChoiceColumn({
             label: 'Status',
             default: 'draft',
@@ -26,6 +27,7 @@ export const x_snc_code_graph_h_report = Table({
                 draft: { label: 'Draft', sequence: 10 },
                 frozen: { label: 'Frozen', sequence: 20 },
             },
+            maxLength: 40,
         }),
         variant: ChoiceColumn({
             label: 'Variant',
@@ -36,9 +38,28 @@ export const x_snc_code_graph_h_report = Table({
                 admin: { label: 'Admin', sequence: 20 },
                 summary: { label: 'Summary', sequence: 30 },
             },
+            maxLength: 40,
         }),
         content: HtmlColumn({ label: 'Content', maxLength: 1000000 }),
         graph_snapshot: JsonColumn({ label: 'Graph Snapshot', maxLength: 1000000 }),
-        generated_on: DateTimeColumn({ label: 'Generated On' }),
+        generated_on: DateTimeColumn({ label: 'Generated On', maxLength: 40 }),
     },
+    actions: {
+        read: true,
+        update: true,
+        delete: false,
+        create: true,
+    },
+    allowClientScripts: true,
+    allowConfiguration: false,
+    allowNewFields: true,
+    allowUiActions: true,
+    allowWebServiceAccess: true,
+    index: [
+        {
+            name: 'index',
+            unique: false,
+            element: 'run',
+        },
+    ],
 })

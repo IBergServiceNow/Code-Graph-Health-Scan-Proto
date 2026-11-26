@@ -13,8 +13,7 @@ Test(
     (atf) => {
         atf.server.runServerSideScript({
             $id: Now.ID['cghp_parser_unit_run'],
-            script: `
-(function(outputs, steps, params, stepResult, assertEqual) {
+            script: `(function(outputs, steps, params, stepResult, assertEqual) {
     var NL = '\\n';
     var TBL = 'x_snc_code_graph_h_rule';
     var p = new x_snc_code_graph_h.CGHPParser();
@@ -144,8 +143,7 @@ Test(
     assertEqual({ name: 'f) functionExists kid', shouldbe: true, value: got.f_kid });
     assertEqual({ name: 'f) functionExists all', shouldbe: false, value: got.f_all });
     return true;
-})(outputs, steps, params, stepResult, assertEqual);
-`,
+})(outputs, steps, params, stepResult, assertEqual);`,
         })
     }
 )

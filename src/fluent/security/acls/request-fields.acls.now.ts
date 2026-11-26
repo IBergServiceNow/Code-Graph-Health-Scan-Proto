@@ -13,6 +13,8 @@ export const requestLatestRunWriteAcl = Acl({
     script: `answer = false;`,
     adminOverrides: false,
     description: 'Engine-owned field: written by server code only (S3).',
+    localOrExisting: 'Existing',
+    roles: ['snc_internal'],
 })
 
 export const requestFindingsHighWriteAcl = Acl({
@@ -24,6 +26,8 @@ export const requestFindingsHighWriteAcl = Acl({
     script: `answer = false;`,
     adminOverrides: false,
     description: 'Engine-owned field: written by server code only (S3).',
+    localOrExisting: 'Existing',
+    roles: ['snc_internal'],
 })
 
 export const requestFindingsMediumWriteAcl = Acl({
@@ -35,6 +39,8 @@ export const requestFindingsMediumWriteAcl = Acl({
     script: `answer = false;`,
     adminOverrides: false,
     description: 'Engine-owned field: written by server code only (S3).',
+    localOrExisting: 'Existing',
+    roles: ['snc_internal'],
 })
 
 export const requestFindingsLowWriteAcl = Acl({
@@ -46,6 +52,8 @@ export const requestFindingsLowWriteAcl = Acl({
     script: `answer = false;`,
     adminOverrides: false,
     description: 'Engine-owned field: written by server code only (S3).',
+    localOrExisting: 'Existing',
+    roles: ['snc_internal'],
 })
 
 export const requestFindingsConfirmedWriteAcl = Acl({
@@ -57,6 +65,8 @@ export const requestFindingsConfirmedWriteAcl = Acl({
     script: `answer = false;`,
     adminOverrides: false,
     description: 'Engine-owned field: written by server code only (S3).',
+    localOrExisting: 'Existing',
+    roles: ['snc_internal'],
 })
 
 export const requestSettingsSnapshotWriteAcl = Acl({
@@ -68,6 +78,8 @@ export const requestSettingsSnapshotWriteAcl = Acl({
     script: `answer = false;`,
     adminOverrides: false,
     description: 'Engine-owned field: written by server code only (S3).',
+    localOrExisting: 'Existing',
+    roles: ['snc_internal'],
 })
 
 export const requestRulebookVersionWriteAcl = Acl({
@@ -79,6 +91,8 @@ export const requestRulebookVersionWriteAcl = Acl({
     script: `answer = false;`,
     adminOverrides: false,
     description: 'Engine-owned field: written by server code only (S3).',
+    localOrExisting: 'Existing',
+    roles: ['snc_internal'],
 })
 
 export const requestBlockedAttemptsWriteAcl = Acl({
@@ -90,4 +104,6 @@ export const requestBlockedAttemptsWriteAcl = Acl({
     script: `answer = false;`,
     adminOverrides: false,
     description: 'Engine-owned field: written by server code only (S3).',
+    localOrExisting: 'Existing',
+    roles: ['snc_internal'],
 })

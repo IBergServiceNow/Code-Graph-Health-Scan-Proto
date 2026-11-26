@@ -3,6 +3,7 @@ import { LNode } from '../model/layout';
 import { kindLabel, runtimeText, SEV_SHORT, truncate } from '../model/constants';
 import { Selection } from '../types';
 import { TriggerShape } from './TriggerShape';
+import { typeInfo } from '../model/artefactTypes';
 
 interface Props {
   ln: LNode;
@@ -31,6 +32,8 @@ function outline(kind: string, x: number, y: number, w: number, h: number) {
 export function ariaFor(ln: LNode): string {
   const n = ln.node;
   const parts = [`${kindLabel(n.kind)}: ${n.label}`];
+  const t = typeInfo(n.artType);
+  if (t) parts.push(`type ${t.label}`);
   if (n.entry) parts.push('entry point');
   if (n.userAdded) parts.push('added by user');
   if (n.severity) parts.push(`severity ${n.severity}`);
@@ -47,12 +50,16 @@ function NodeShapeImpl({ ln, selectedId, showRuntime, showBrs, hotView, onOpen }
     if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onOpen(sel); }
   };
   const tag = TAGS[n.kind] || (n.entry ? 'ENTRY' : '');
-  const pad = n.severity ? 14 : 10;
+  const t = typeInfo(n.artType);
+  const isArt = n.kind === 'artefact';
+  const stripe = 0; // type stripe removed at user request; type shows on the group header, artefacts view, panel and list
+  const pad = (n.severity ? 14 : 10) + stripe;
   const rt = showRuntime ? runtimeText(n.runtime) : '';
   const maxChars = Math.floor((w - pad - 60) / 7);
-  const cls = ['dg-node', n.entry ? 'dg-node--entry' : '', n.dim ? 'dg-dim' : '',
+  const cls = ['dg-node', t ? 'dg-typed ' + t.cls : '', n.entry ? 'dg-node--entry' : '', n.dim ? 'dg-dim' : '',
     hotView || !n.hot ? '' : 'dg-node--hot', selectedId === n.id ? 'dg-node--selected' : ''].join(' ');
-  const sub = n.kind === 'artefact' ? `${n.sub ? n.sub + ' \u00B7 ' : ''}${n.memberCount || 0} fn \u00B7 ${n.findings} findings` : n.sub;
+  const sub = isArt ? `${n.sub ? n.sub + ' \u00B7 ' : ''}${n.memberCount || 0} fn \u00B7 ${n.findings} findings` : n.sub;
+  const label = isArt && t ? `${t.short} \u00B7 ${n.label}` : n.label;
   return (
     <g>
       <g className={cls} tabIndex={0} role="button" aria-label={ariaFor(ln)} data-sel={n.id}
@@ -60,14 +67,14 @@ function NodeShapeImpl({ ln, selectedId, showRuntime, showBrs, hotView, onOpen }
         <title>{ariaFor(ln)}</title>
         <rect className="dg-focus" x={x - 5} y={y - 5} width={w + 10} height={h + 10} rx={10} />
         {outline(n.kind, x, y, w, h)}
-        {n.severity && <rect className={`dg-accent dg-accent--${n.severity}`} x={x + 1} y={y + 1} width={6} height={h - 2} rx={2} />}
+        {n.severity && <rect className={`dg-accent dg-accent--${n.severity}`} x={x + 1 + stripe} y={y + 1} width={6} height={h - 2} rx={2} />}
         {(tag || n.userAdded) && (
           <text className="dg-tag" x={x + w - 8} y={y + 14} textAnchor="end">
             {tag}
             {n.userAdded ? <tspan className="dg-tag--user">{`${tag ? ' \u00B7 ' : ''}added`}</tspan> : null}
           </text>
         )}
-        <text className="dg-label" x={x + pad} y={y + 20}>{truncate(n.label, Math.max(8, maxChars))}</text>
+        <text className="dg-label" x={x + pad} y={y + 20}>{truncate(label, Math.max(8, maxChars))}</text>
         <text className="dg-sub" x={x + pad} y={y + 36}>{truncate(sub, Math.floor((w - pad - 8) / 6.2))}</text>
         {n.severity && (
           <g>

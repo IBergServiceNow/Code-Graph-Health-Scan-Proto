@@ -18,6 +18,14 @@ declare global {
                         id: '1dcff6053bf05f908d00512a85e45aaa'
                         deleted: true
                     }
+                    '2c48a4293b349f90b9b4272a85e45ae7': {
+                        table: 'sys_scope_privilege'
+                        id: '2c48a4293b349f90b9b4272a85e45ae7'
+                    }
+                    '2e482c293b349f90b9b4272a85e45ac0': {
+                        table: 'sys_scope_privilege'
+                        id: '2e482c293b349f90b9b4272a85e45ac0'
+                    }
                     '2edb34193bb49b90b9b4272a85e45a21': {
                         table: 'sys_atf_schedule'
                         id: '2edb34193bb49b90b9b4272a85e45a21'
@@ -58,6 +66,7 @@ declare global {
                     '5062c0a13b7cd3d08d00512a85e45a49': {
                         table: 'sys_script_include'
                         id: '5062c0a13b7cd3d08d00512a85e45a49'
+                        deleted: true
                     }
                     '60cf36053bf05f908d00512a85e45ae8': {
                         table: 'sys_script_include'
@@ -387,10 +396,18 @@ declare global {
                         table: 'sys_security_acl'
                         id: '2bada438bcd34fd586c4b383cd01a142'
                     }
+                    ad282ce53b349f90b9b4272a85e45a3a: {
+                        table: 'sys_script_include'
+                        id: 'ad282ce53b349f90b9b4272a85e45a3a'
+                    }
                     ad3f6bcd3bf49f908d00512a85e45a38: {
                         table: 'sysevent_script_action'
                         id: 'ad3f6bcd3bf49f908d00512a85e45a38'
                         deleted: true
+                    }
+                    'app.css': {
+                        table: 'sys_ux_theme_asset'
+                        id: 'f8993642ff78470f9713b5d5bcaef963'
                     }
                     b057337c3b705b908d00512a85e45a5c: {
                         table: 'sys_scope_privilege'
@@ -890,9 +907,17 @@ declare global {
                         table: 'sys_script_include'
                         id: 'f0e8811cbc9b49a8b014b03144a74fb9'
                     }
+                    d6e420293bf09f90b9b4272a85e45a8f: {
+                        table: 'sys_scope_privilege'
+                        id: 'd6e420293bf09f90b9b4272a85e45a8f'
+                    }
                     d747bf3c3b705b908d00512a85e45a85: {
                         table: 'sys_scope_privilege'
                         id: 'd747bf3c3b705b908d00512a85e45a85'
+                    }
+                    d76524a93bf09f90b9b4272a85e45ac8: {
+                        table: 'sys_script_include'
+                        id: 'd76524a93bf09f90b9b4272a85e45ac8'
                     }
                     db47bf3c3b705b908d00512a85e45a28: {
                         table: 'sys_scope_privilege'
@@ -914,6 +939,10 @@ declare global {
                     e5c998ad3b3417d08d00512a85e45aec: {
                         table: 'sys_scope_privilege'
                         id: 'e5c998ad3b3417d08d00512a85e45aec'
+                    }
+                    e7d42ce53bf09f90b9b4272a85e45ada: {
+                        table: 'sys_script_include'
+                        id: 'e7d42ce53bf09f90b9b4272a85e45ada'
                     }
                     ef2fe3cd3bf49f908d00512a85e45a80: {
                         table: 'sys_script_include'
@@ -1575,6 +1604,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_index'
+                        id: '01ae4f5be38144e5b8526981071f87b4'
+                        key: {
+                            logical_table_name: 'x_snc_code_graph_h_run'
+                            col_name_string: 'request'
+                        }
+                    },
+                    {
                         table: 'sys_ui_element'
                         id: '01fb14c0dc2f432cab403779db7f528d'
                         key: {
@@ -1839,6 +1876,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_index'
+                        id: '05ebcdb42d9a47d085288862daae1144'
+                        key: {
+                            logical_table_name: 'x_snc_code_graph_h_decision'
+                            col_name_string: 'rule'
+                        }
+                    },
+                    {
                         table: 'sys_choice'
                         id: '062f39487df34f1c8444726a04a0a0f9'
                         key: {
@@ -1869,6 +1914,78 @@ declare global {
                             }
                             element: '.begin_split'
                             position: '0'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '06b6a0013bb09b908d00512a85e45ac3'
+                        key: {
+                            list_id: {
+                                id: '8ab6a0013bb09b908d00512a85e45ac1'
+                                key: {
+                                    name: 'x_snc_code_graph_h_report'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'content'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '06b6a0013bb09b908d00512a85e45ac4'
+                        key: {
+                            list_id: {
+                                id: '8ab6a0013bb09b908d00512a85e45ac1'
+                                key: {
+                                    name: 'x_snc_code_graph_h_report'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'graph_snapshot'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '06b6a0013bb09b908d00512a85e45ac5'
+                        key: {
+                            list_id: {
+                                id: '8ab6a0013bb09b908d00512a85e45ac1'
+                                key: {
+                                    name: 'x_snc_code_graph_h_report'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'status'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '06b6a0013bb09b908d00512a85e45ac6'
+                        key: {
+                            list_id: {
+                                id: '8ab6a0013bb09b908d00512a85e45ac1'
+                                key: {
+                                    name: 'x_snc_code_graph_h_report'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'version'
                         }
                     },
                     {
@@ -1937,6 +2054,14 @@ declare global {
                         key: {
                             document_key: 'd3bd25afac91459fa813a24079d87d44'
                             variable: 'dd54cf535320220002c6435723dc34fd'
+                        }
+                    },
+                    {
+                        table: 'sys_index'
+                        id: '07e0f25873864f1cac8b05ff4365a7d5'
+                        key: {
+                            logical_table_name: 'x_snc_code_graph_h_evidence'
+                            col_name_string: 'trigger_point'
                         }
                     },
                     {
@@ -2081,6 +2206,24 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_list_element'
+                        id: '0ab6a0013bb09b908d00512a85e45a81'
+                        key: {
+                            list_id: {
+                                id: '8eb6a0013bb09b908d00512a85e45a7f'
+                                key: {
+                                    name: 'x_snc_code_graph_h_trigger'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'async_br_count'
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: '0b024a09fb41421dba080c04cc767163'
                         key: {
@@ -2155,6 +2298,7 @@ declare global {
                     {
                         table: 'sys_element_mapping'
                         id: '0c95f277136f4a3fac98fa461156d6ed'
+                        deleted: true
                         key: {
                             id: 'cec1799cb39947cf94c81b304b97fad1'
                             table: 'var__m_atf_input_variable_41de4a935332120028bc29cac2dc349a'
@@ -2293,6 +2437,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_index'
+                        id: '0de9c21a21554a878375ecc6e0261431'
+                        key: {
+                            logical_table_name: 'x_snc_code_graph_h_finding'
+                            col_name_string: 'node'
+                        }
+                    },
+                    {
                         table: 'sys_agent_access_role_mapping'
                         id: '0e341a23913c4c96b718ff048c52ab39'
                         key: {
@@ -2341,6 +2493,60 @@ declare global {
                             value: 'certain'
                             language: 'en'
                             dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '0eb6a0013bb09b908d00512a85e45ac3'
+                        key: {
+                            list_id: {
+                                id: '8ab6a0013bb09b908d00512a85e45ac1'
+                                key: {
+                                    name: 'x_snc_code_graph_h_report'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'generated_on'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '0eb6a0013bb09b908d00512a85e45ac4'
+                        key: {
+                            list_id: {
+                                id: '8ab6a0013bb09b908d00512a85e45ac1'
+                                key: {
+                                    name: 'x_snc_code_graph_h_report'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'run'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '0eb6a0013bb09b908d00512a85e45ac5'
+                        key: {
+                            list_id: {
+                                id: '8ab6a0013bb09b908d00512a85e45ac1'
+                                key: {
+                                    name: 'x_snc_code_graph_h_report'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'variant'
                         }
                     },
                     {
@@ -2714,6 +2920,19 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_security_acl_role'
+                        id: '184228893bfc5b908d00512a85e45a78'
+                        key: {
+                            sys_security_acl: 'af7a292fc75e44f897f2203ea211702f'
+                            sys_user_role: {
+                                id: '7fcaa702933002009c8579b4f47ffbde'
+                                key: {
+                                    name: 'snc_internal'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: '1883c07577d64fa196981808b83043b1'
                         key: {
@@ -2939,6 +3158,23 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_list'
+                        id: '1ba6accd3b709b908d00512a85e45aeb'
+                        key: {
+                            name: 'x_snc_code_graph_h_decision'
+                            view: {
+                                id: 'Default view'
+                                key: {
+                                    name: 'NULL'
+                                }
+                            }
+                            sys_domain: 'global'
+                            element: 'NULL'
+                            relationship: 'NULL'
+                            parent: 'NULL'
+                        }
+                    },
+                    {
                         table: 'sys_variable_value'
                         id: '1bf57ad760204613b6732a8d970d91c3'
                         key: {
@@ -2962,6 +3198,14 @@ declare global {
                             value: 's1_app'
                             language: 'en'
                             dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_index'
+                        id: '1c5c046282aa41d88b78ecfa02624276'
+                        key: {
+                            logical_table_name: 'x_snc_code_graph_h_trigger'
+                            col_name_string: 'run'
                         }
                     },
                     {
@@ -3172,6 +3416,78 @@ declare global {
                             value: 'awaiting_user'
                             language: 'en'
                             dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '208660cd3b709b908d00512a85e45a83'
+                        key: {
+                            list_id: {
+                                id: 'ac8660cd3b709b908d00512a85e45a80'
+                                key: {
+                                    name: 'x_snc_code_graph_h_interaction'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'agent_message'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '208660cd3b709b908d00512a85e45a84'
+                        key: {
+                            list_id: {
+                                id: 'ac8660cd3b709b908d00512a85e45a80'
+                                key: {
+                                    name: 'x_snc_code_graph_h_interaction'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'request'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '208660cd3b709b908d00512a85e45a85'
+                        key: {
+                            list_id: {
+                                id: 'ac8660cd3b709b908d00512a85e45a80'
+                                key: {
+                                    name: 'x_snc_code_graph_h_interaction'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'run'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '208660cd3b709b908d00512a85e45a86'
+                        key: {
+                            list_id: {
+                                id: 'ac8660cd3b709b908d00512a85e45a80'
+                                key: {
+                                    name: 'x_snc_code_graph_h_interaction'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'step'
                         }
                     },
                     {
@@ -3388,6 +3704,19 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_security_acl_role'
+                        id: '244268893bfc5b908d00512a85e45a5e'
+                        key: {
+                            sys_security_acl: 'f3537f3f8760414cbeda6d8b068344c0'
+                            sys_user_role: {
+                                id: '7fcaa702933002009c8579b4f47ffbde'
+                                key: {
+                                    name: 'snc_internal'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_choice'
                         id: '247cff27baae418ca4abaf3a0f528289'
                         key: {
@@ -3587,6 +3916,96 @@ declare global {
                         key: {
                             name: 'x_snc_code_graph_h_jump'
                             element: 'status'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '288660cd3b709b908d00512a85e45a82'
+                        key: {
+                            list_id: {
+                                id: 'ac8660cd3b709b908d00512a85e45a80'
+                                key: {
+                                    name: 'x_snc_code_graph_h_interaction'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'actor'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '288660cd3b709b908d00512a85e45a83'
+                        key: {
+                            list_id: {
+                                id: 'ac8660cd3b709b908d00512a85e45a80'
+                                key: {
+                                    name: 'x_snc_code_graph_h_interaction'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'payload'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '288660cd3b709b908d00512a85e45a84'
+                        key: {
+                            list_id: {
+                                id: 'ac8660cd3b709b908d00512a85e45a80'
+                                key: {
+                                    name: 'x_snc_code_graph_h_interaction'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'rule'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '288660cd3b709b908d00512a85e45a85'
+                        key: {
+                            list_id: {
+                                id: 'ac8660cd3b709b908d00512a85e45a80'
+                                key: {
+                                    name: 'x_snc_code_graph_h_interaction'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'sequence'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '288660cd3b709b908d00512a85e45a86'
+                        key: {
+                            list_id: {
+                                id: 'ac8660cd3b709b908d00512a85e45a80'
+                                key: {
+                                    name: 'x_snc_code_graph_h_interaction'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'type'
                         }
                     },
                     {
@@ -4451,6 +4870,23 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_list'
+                        id: '31a6a8cd3b709b908d00512a85e45aab'
+                        key: {
+                            name: 'x_snc_code_graph_h_app_team'
+                            view: {
+                                id: 'Default view'
+                                key: {
+                                    name: 'NULL'
+                                }
+                            }
+                            sys_domain: 'global'
+                            element: 'NULL'
+                            relationship: 'NULL'
+                            parent: 'NULL'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: '31ca16bb1c0c4564832e68992f67ce10'
                         key: {
@@ -4580,6 +5016,91 @@ declare global {
                             }
                             element: 'line_start'
                             position: '11'
+                        }
+                    },
+                    {
+                        table: 'sys_security_acl_role'
+                        id: '3332a4893bfc5b908d00512a85e45a67'
+                        key: {
+                            sys_security_acl: '4050b3124bad4225a16bcbe6a6903669'
+                            sys_user_role: {
+                                id: '7fcaa702933002009c8579b4f47ffbde'
+                                key: {
+                                    name: 'snc_internal'
+                                }
+                            }
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '33a6eccd3b709b908d00512a85e45aad'
+                        key: {
+                            list_id: {
+                                id: '7ba6eccd3b709b908d00512a85e45aaa'
+                                key: {
+                                    name: 'x_snc_code_graph_h_finding'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'confidence'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '33a6eccd3b709b908d00512a85e45aae'
+                        key: {
+                            list_id: {
+                                id: '7ba6eccd3b709b908d00512a85e45aaa'
+                                key: {
+                                    name: 'x_snc_code_graph_h_finding'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'diff_status'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '33a6eccd3b709b908d00512a85e45aaf'
+                        key: {
+                            list_id: {
+                                id: '7ba6eccd3b709b908d00512a85e45aaa'
+                                key: {
+                                    name: 'x_snc_code_graph_h_finding'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'impact'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '33a6eccd3b709b908d00512a85e45ab0'
+                        key: {
+                            list_id: {
+                                id: '7ba6eccd3b709b908d00512a85e45aaa'
+                                key: {
+                                    name: 'x_snc_code_graph_h_finding'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'line'
                         }
                     },
                     {
@@ -5019,6 +5540,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_index'
+                        id: '395a3712861c49a1bd47443ad7aa3b7d'
+                        key: {
+                            logical_table_name: 'x_snc_code_graph_h_decision'
+                            col_name_string: 'decided_by'
+                        }
+                    },
+                    {
                         table: 'sys_agent_access_role_mapping'
                         id: '399db7ab904f4bd7ba9f03207ffb12b8'
                         key: {
@@ -5052,6 +5581,14 @@ declare global {
                             agent: 'bd8cd9b6383e47e689fbdc92c2ae9ffc'
                             tool: 'cf948ff235524e288d45a885a95aa89f'
                             name: 'Set Request Limits'
+                        }
+                    },
+                    {
+                        table: 'sys_index'
+                        id: '39fdac84cff1402eb9b919ca2be78a94'
+                        key: {
+                            logical_table_name: 'x_snc_code_graph_h_interaction'
+                            col_name_string: 'actor'
                         }
                     },
                     {
@@ -5169,6 +5706,7 @@ declare global {
                     {
                         table: 'sys_element_mapping'
                         id: '3afeacf0fed14f83a89bd9e15ef46c23'
+                        deleted: true
                         key: {
                             id: 'd2ce6a7a36c44b8db0f91ace1cee4d5f'
                             table: 'var__m_atf_input_variable_41de4a935332120028bc29cac2dc349a'
@@ -5184,6 +5722,60 @@ declare global {
                             value: 'high'
                             language: 'en'
                             dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '3ba6eccd3b709b908d00512a85e45aad'
+                        key: {
+                            list_id: {
+                                id: '7ba6eccd3b709b908d00512a85e45aaa'
+                                key: {
+                                    name: 'x_snc_code_graph_h_finding'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'decision'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '3ba6eccd3b709b908d00512a85e45aae'
+                        key: {
+                            list_id: {
+                                id: '7ba6eccd3b709b908d00512a85e45aaa'
+                                key: {
+                                    name: 'x_snc_code_graph_h_finding'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'finding_key'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '3ba6eccd3b709b908d00512a85e45aaf'
+                        key: {
+                            list_id: {
+                                id: '7ba6eccd3b709b908d00512a85e45aaa'
+                                key: {
+                                    name: 'x_snc_code_graph_h_finding'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'improvement'
                         }
                     },
                     {
@@ -5499,6 +6091,19 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_security_acl_role'
+                        id: '3f3264893bfc5b908d00512a85e45a39'
+                        key: {
+                            sys_security_acl: '321c91750a3546eabd97e204d923c0fb'
+                            sys_user_role: {
+                                id: '7fcaa702933002009c8579b4f47ffbde'
+                                key: {
+                                    name: 'snc_internal'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_choice'
                         id: '3fb6535cec2b40c4a2bfec5d24203694'
                         key: {
@@ -5534,6 +6139,7 @@ declare global {
                     {
                         table: 'sys_element_mapping'
                         id: '3fd10d220ffe431bb81a6206d73c60a6'
+                        deleted: true
                         key: {
                             id: 'ca94714e204e4df5b390a832915fa337'
                             table: 'var__m_atf_input_variable_41de4a935332120028bc29cac2dc349a'
@@ -5673,6 +6279,7 @@ declare global {
                     {
                         table: 'sys_element_mapping'
                         id: '42f9749b7e8242079289a2bff89e0c45'
+                        deleted: true
                         key: {
                             id: 'dbb5dfadac6b45419491872e3e0c4880'
                             table: 'var__m_atf_input_variable_41de4a935332120028bc29cac2dc349a'
@@ -5811,6 +6418,7 @@ declare global {
                     {
                         table: 'sys_element_mapping'
                         id: '452e0fb5a3aa41989ebdd5a463d4d540'
+                        deleted: true
                         key: {
                             id: '420d917721484a83bc3bf8a9799ee8b1'
                             table: 'var__m_atf_input_variable_41de4a935332120028bc29cac2dc349a'
@@ -5905,6 +6513,7 @@ declare global {
                     {
                         table: 'sys_element_mapping'
                         id: '4645004b080149778409a824665d3548'
+                        deleted: true
                         key: {
                             id: 'c15357774f994f92a4009570ed7fc0b0'
                             table: 'var__m_atf_input_variable_41de4a935332120028bc29cac2dc349a'
@@ -5924,6 +6533,258 @@ declare global {
                         id: '468bc7e425584df4aa01c8a779a5b1a9'
                         key: {
                             name: 'x_snc_code_graph_h_app_team'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '46b6a0013bb09b908d00512a85e45a75'
+                        key: {
+                            list_id: {
+                                id: '7db6a0013bb09b908d00512a85e45a59'
+                                key: {
+                                    name: 'x_snc_code_graph_h_jump'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'decision'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '46b6a0013bb09b908d00512a85e45a76'
+                        key: {
+                            list_id: {
+                                id: '7db6a0013bb09b908d00512a85e45a59'
+                                key: {
+                                    name: 'x_snc_code_graph_h_jump'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'kind'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '46b6a0013bb09b908d00512a85e45a77'
+                        key: {
+                            list_id: {
+                                id: '7db6a0013bb09b908d00512a85e45a59'
+                                key: {
+                                    name: 'x_snc_code_graph_h_jump'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'link_type'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '46b6a0013bb09b908d00512a85e45a78'
+                        key: {
+                            list_id: {
+                                id: '7db6a0013bb09b908d00512a85e45a59'
+                                key: {
+                                    name: 'x_snc_code_graph_h_jump'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'reachability'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '46b6a0013bb09b908d00512a85e45aa7'
+                        key: {
+                            list_id: {
+                                id: '8eb6a0013bb09b908d00512a85e45a7f'
+                                key: {
+                                    name: 'x_snc_code_graph_h_trigger'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'brs_suppressed'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '46b6a0013bb09b908d00512a85e45aa8'
+                        key: {
+                            list_id: {
+                                id: '8eb6a0013bb09b908d00512a85e45a7f'
+                                key: {
+                                    name: 'x_snc_code_graph_h_trigger'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'line'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '46b6a0013bb09b908d00512a85e45aa9'
+                        key: {
+                            list_id: {
+                                id: '8eb6a0013bb09b908d00512a85e45a7f'
+                                key: {
+                                    name: 'x_snc_code_graph_h_trigger'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'operation'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '46b6a0013bb09b908d00512a85e45aaa'
+                        key: {
+                            list_id: {
+                                id: '8eb6a0013bb09b908d00512a85e45a7f'
+                                key: {
+                                    name: 'x_snc_code_graph_h_trigger'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'run'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '46b6a0013bb09b908d00512a85e45aab'
+                        key: {
+                            list_id: {
+                                id: '8eb6a0013bb09b908d00512a85e45a7f'
+                                key: {
+                                    name: 'x_snc_code_graph_h_trigger'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'target_table'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '46b6a0013bb09b908d00512a85e45ab6'
+                        key: {
+                            list_id: {
+                                id: 'c2b6a0013bb09b908d00512a85e45ab4'
+                                key: {
+                                    name: 'x_snc_code_graph_h_evidence'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'br_count'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '46b6a0013bb09b908d00512a85e45ab7'
+                        key: {
+                            list_id: {
+                                id: 'c2b6a0013bb09b908d00512a85e45ab4'
+                                key: {
+                                    name: 'x_snc_code_graph_h_evidence'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'confidence'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '46b6a0013bb09b908d00512a85e45ab8'
+                        key: {
+                            list_id: {
+                                id: 'c2b6a0013bb09b908d00512a85e45ab4'
+                                key: {
+                                    name: 'x_snc_code_graph_h_evidence'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'hit_count'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '46b6a0013bb09b908d00512a85e45ab9'
+                        key: {
+                            list_id: {
+                                id: 'c2b6a0013bb09b908d00512a85e45ab4'
+                                key: {
+                                    name: 'x_snc_code_graph_h_evidence'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'max_ms'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '46b6a0013bb09b908d00512a85e45aba'
+                        key: {
+                            list_id: {
+                                id: 'c2b6a0013bb09b908d00512a85e45ab4'
+                                key: {
+                                    name: 'x_snc_code_graph_h_evidence'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'run'
                         }
                     },
                     {
@@ -6038,6 +6899,7 @@ declare global {
                     {
                         table: 'sys_element_mapping'
                         id: '488b7b42731b414db72cb3ee32f5c7ff'
+                        deleted: true
                         key: {
                             id: '03e0fe3e962845cbaf813db01ba5f318'
                             table: 'var__m_atf_input_variable_41de4a935332120028bc29cac2dc349a'
@@ -6378,10 +7240,245 @@ declare global {
                     {
                         table: 'sys_element_mapping'
                         id: '4eb1fdfaeb664661a122fce32dc2c4ee'
+                        deleted: true
                         key: {
                             id: '22ff1ec05f644e2bb0d38d44b48ccc3e'
                             table: 'var__m_atf_input_variable_41de4a935332120028bc29cac2dc349a'
                             field: 'script'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '4eb6a0013bb09b908d00512a85e45a75'
+                        key: {
+                            list_id: {
+                                id: '7db6a0013bb09b908d00512a85e45a59'
+                                key: {
+                                    name: 'x_snc_code_graph_h_jump'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'from_node'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '4eb6a0013bb09b908d00512a85e45a76'
+                        key: {
+                            list_id: {
+                                id: '7db6a0013bb09b908d00512a85e45a59'
+                                key: {
+                                    name: 'x_snc_code_graph_h_jump'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'line'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '4eb6a0013bb09b908d00512a85e45a77'
+                        key: {
+                            list_id: {
+                                id: '7db6a0013bb09b908d00512a85e45a59'
+                                key: {
+                                    name: 'x_snc_code_graph_h_jump'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'mode_at_jump'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '4eb6a0013bb09b908d00512a85e45a78'
+                        key: {
+                            list_id: {
+                                id: '7db6a0013bb09b908d00512a85e45a59'
+                                key: {
+                                    name: 'x_snc_code_graph_h_jump'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'run'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '4eb6a0013bb09b908d00512a85e45aa7'
+                        key: {
+                            list_id: {
+                                id: '8eb6a0013bb09b908d00512a85e45a7f'
+                                key: {
+                                    name: 'x_snc_code_graph_h_trigger'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'in_loop'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '4eb6a0013bb09b908d00512a85e45aa8'
+                        key: {
+                            list_id: {
+                                id: '8eb6a0013bb09b908d00512a85e45a7f'
+                                key: {
+                                    name: 'x_snc_code_graph_h_trigger'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'node'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '4eb6a0013bb09b908d00512a85e45aa9'
+                        key: {
+                            list_id: {
+                                id: '8eb6a0013bb09b908d00512a85e45a7f'
+                                key: {
+                                    name: 'x_snc_code_graph_h_trigger'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'parent_tables'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '4eb6a0013bb09b908d00512a85e45aaa'
+                        key: {
+                            list_id: {
+                                id: '8eb6a0013bb09b908d00512a85e45a7f'
+                                key: {
+                                    name: 'x_snc_code_graph_h_trigger'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'sync_br_count'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '4eb6a0013bb09b908d00512a85e45ab5'
+                        key: {
+                            list_id: {
+                                id: 'c2b6a0013bb09b908d00512a85e45ab4'
+                                key: {
+                                    name: 'x_snc_code_graph_h_evidence'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'avg_ms'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '4eb6a0013bb09b908d00512a85e45ab6'
+                        key: {
+                            list_id: {
+                                id: 'c2b6a0013bb09b908d00512a85e45ab4'
+                                key: {
+                                    name: 'x_snc_code_graph_h_evidence'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'br_time_ms'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '4eb6a0013bb09b908d00512a85e45ab7'
+                        key: {
+                            list_id: {
+                                id: 'c2b6a0013bb09b908d00512a85e45ab4'
+                                key: {
+                                    name: 'x_snc_code_graph_h_evidence'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'error_count'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '4eb6a0013bb09b908d00512a85e45ab8'
+                        key: {
+                            list_id: {
+                                id: 'c2b6a0013bb09b908d00512a85e45ab4'
+                                key: {
+                                    name: 'x_snc_code_graph_h_evidence'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'masked_sample'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '4eb6a0013bb09b908d00512a85e45ab9'
+                        key: {
+                            list_id: {
+                                id: 'c2b6a0013bb09b908d00512a85e45ab4'
+                                key: {
+                                    name: 'x_snc_code_graph_h_evidence'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'node'
                         }
                     },
                     {
@@ -6404,6 +7501,14 @@ declare global {
                             }
                             element: 'active'
                             position: '9'
+                        }
+                    },
+                    {
+                        table: 'sys_index'
+                        id: '4eeeb7bf16854d779c4a872363aaf712'
+                        key: {
+                            logical_table_name: 'x_snc_code_graph_h_node'
+                            col_name_string: 'run'
                         }
                     },
                     {
@@ -6505,6 +7610,7 @@ declare global {
                     {
                         table: 'sys_element_mapping'
                         id: '4f9fee17ce664fd88dae9168310c01c3'
+                        deleted: true
                         key: {
                             id: '9a26784e494147bf8c920b47071235d8'
                             table: 'var__m_atf_input_variable_41de4a935332120028bc29cac2dc349a'
@@ -6706,8 +7812,17 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_index'
+                        id: '53bd8288ecd348fbb7046e8cefcfd44d'
+                        key: {
+                            logical_table_name: 'x_snc_code_graph_h_report'
+                            col_name_string: 'run'
+                        }
+                    },
+                    {
                         table: 'sys_element_mapping'
                         id: '53d03c5987cc407382c45355eb62ce56'
+                        deleted: true
                         key: {
                             id: '426f2842b4a84346a9b315d76e67535c'
                             table: 'var__m_atf_input_variable_41de4a935332120028bc29cac2dc349a'
@@ -6883,6 +7998,78 @@ declare global {
                         key: {
                             document_key: 'a783699f07bb479ca608a80b694d605b'
                             variable: '6f69fc4aff6433008d3f5d9ad53bf18c'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '56a62ccd3b709b908d00512a85e45ab1'
+                        key: {
+                            list_id: {
+                                id: '9ea62ccd3b709b908d00512a85e45aae'
+                                key: {
+                                    name: 'x_snc_code_graph_h_rule'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'name'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '56a62ccd3b709b908d00512a85e45ab2'
+                        key: {
+                            list_id: {
+                                id: '9ea62ccd3b709b908d00512a85e45aae'
+                                key: {
+                                    name: 'x_snc_code_graph_h_rule'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'catalogue_version'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '56a62ccd3b709b908d00512a85e45ab3'
+                        key: {
+                            list_id: {
+                                id: '9ea62ccd3b709b908d00512a85e45aae'
+                                key: {
+                                    name: 'x_snc_code_graph_h_rule'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'default_severity'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '56a62ccd3b709b908d00512a85e45ab4'
+                        key: {
+                            list_id: {
+                                id: '9ea62ccd3b709b908d00512a85e45aae'
+                                key: {
+                                    name: 'x_snc_code_graph_h_rule'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'improvement_template'
                         }
                     },
                     {
@@ -7161,10 +8348,19 @@ declare global {
                     {
                         table: 'sys_element_mapping'
                         id: '5bd5946ca9d542649e5e09a84dda6273'
+                        deleted: true
                         key: {
                             id: '8c417d116552419ca27e016403e1ec4f'
                             table: 'var__m_atf_input_variable_41de4a935332120028bc29cac2dc349a'
                             field: 'script'
+                        }
+                    },
+                    {
+                        table: 'sys_index'
+                        id: '5be9f2e9caeb40c4882af079ca36d514'
+                        key: {
+                            logical_table_name: 'x_snc_code_graph_h_interaction'
+                            col_name_string: 'run'
                         }
                     },
                     {
@@ -7181,6 +8377,7 @@ declare global {
                     {
                         table: 'sys_element_mapping'
                         id: '5cbf6dd592e548afa45d46516a65bfbd'
+                        deleted: true
                         key: {
                             id: 'ec3ae6f1c35642dd902bdbffa3be6504'
                             table: 'var__m_atf_input_variable_41de4a935332120028bc29cac2dc349a'
@@ -7296,6 +8493,78 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_list_element'
+                        id: '5ea62ccd3b709b908d00512a85e45ab1'
+                        key: {
+                            list_id: {
+                                id: '9ea62ccd3b709b908d00512a85e45aae'
+                                key: {
+                                    name: 'x_snc_code_graph_h_rule'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'active'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '5ea62ccd3b709b908d00512a85e45ab2'
+                        key: {
+                            list_id: {
+                                id: '9ea62ccd3b709b908d00512a85e45aae'
+                                key: {
+                                    name: 'x_snc_code_graph_h_rule'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'category'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '5ea62ccd3b709b908d00512a85e45ab3'
+                        key: {
+                            list_id: {
+                                id: '9ea62ccd3b709b908d00512a85e45aae'
+                                key: {
+                                    name: 'x_snc_code_graph_h_rule'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'description'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '5ea62ccd3b709b908d00512a85e45ab4'
+                        key: {
+                            list_id: {
+                                id: '9ea62ccd3b709b908d00512a85e45aae'
+                                key: {
+                                    name: 'x_snc_code_graph_h_rule'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'rule_id'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: '5ea77a55ab5948ff9ca0fa4d3ff784da'
                         key: {
@@ -7403,6 +8672,23 @@ declare global {
                         key: {
                             name: 'x_snc_code_graph_h_finding'
                             element: 'node'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list'
+                        id: '608660cd3b709b908d00512a85e45a67'
+                        key: {
+                            name: 'x_snc_code_graph_h_run'
+                            view: {
+                                id: 'Default view'
+                                key: {
+                                    name: 'NULL'
+                                }
+                            }
+                            sys_domain: 'global'
+                            element: 'NULL'
+                            relationship: 'NULL'
+                            parent: 'NULL'
                         }
                     },
                     {
@@ -7568,6 +8854,19 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_security_acl_role'
+                        id: '644268893bfc5b908d00512a85e45a66'
+                        key: {
+                            sys_security_acl: 'f824b57edf3d49f3b95322dd91d882d2'
+                            sys_user_role: {
+                                id: '7fcaa702933002009c8579b4f47ffbde'
+                                key: {
+                                    name: 'snc_internal'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_variable_value'
                         id: '6456256144ac4f0ab2cce15c1dbb8e84'
                         key: {
@@ -7588,6 +8887,42 @@ declare global {
                         key: {
                             document_key: '19ba54335b9447548e95a4e6c087ac7f'
                             variable: '9024a37f671003007ba405225685efe5'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '648660cd3b709b908d00512a85e45a5e'
+                        key: {
+                            list_id: {
+                                id: 'a48620cd3b709b908d00512a85e45ae7'
+                                key: {
+                                    name: 'x_snc_code_graph_h_entry_point'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'function_name'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '648660cd3b709b908d00512a85e45a5f'
+                        key: {
+                            list_id: {
+                                id: 'a48620cd3b709b908d00512a85e45ae7'
+                                key: {
+                                    name: 'x_snc_code_graph_h_entry_point'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'request'
                         }
                     },
                     {
@@ -7916,11 +9251,73 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_index'
+                        id: '6c1095e9ad554dbdb32e80c33676d36f'
+                        key: {
+                            logical_table_name: 'x_snc_code_graph_h_rule'
+                            col_name_string: 'rule_id'
+                        }
+                    },
+                    {
                         table: 'sys_variable_value'
                         id: '6c10d8d546f2498fa54796026a5bb41f'
                         key: {
                             document_key: 'ba9378788d464c90a207d890b1e33fb9'
                             variable: 'dd54cf535320220002c6435723dc34fd'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '6c8660cd3b709b908d00512a85e45a5d'
+                        key: {
+                            list_id: {
+                                id: 'a48620cd3b709b908d00512a85e45ae7'
+                                key: {
+                                    name: 'x_snc_code_graph_h_entry_point'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'field_name'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '6c8660cd3b709b908d00512a85e45a5e'
+                        key: {
+                            list_id: {
+                                id: 'a48620cd3b709b908d00512a85e45ae7'
+                                key: {
+                                    name: 'x_snc_code_graph_h_entry_point'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'language'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '6c8660cd3b709b908d00512a85e45a5f'
+                        key: {
+                            list_id: {
+                                id: 'a48620cd3b709b908d00512a85e45ae7'
+                                key: {
+                                    name: 'x_snc_code_graph_h_entry_point'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'role'
                         }
                     },
                     {
@@ -8028,6 +9425,7 @@ declare global {
                     {
                         table: 'sys_element_mapping'
                         id: '6e07e12deea44f249e832a872a334563'
+                        deleted: true
                         key: {
                             id: 'f0157947cc494510a88168c4723b8279'
                             table: 'var__m_atf_input_variable_41de4a935332120028bc29cac2dc349a'
@@ -8090,6 +9488,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_index'
+                        id: '7092620a609f40049ff0a55f92cb1a49'
+                        key: {
+                            logical_table_name: 'x_snc_code_graph_h_finding'
+                            col_name_string: 'trigger_point'
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: '70944694f08f4ec59e8c5c0a1002d6b4'
                         key: {
@@ -8134,6 +9540,14 @@ declare global {
                         key: {
                             document_key: 'f0906ac83bf54b29a64e3ef081ccf9a7'
                             variable: 'dd54cf535320220002c6435723dc34fd'
+                        }
+                    },
+                    {
+                        table: 'sys_index'
+                        id: '7162ed5b2f88477cadb10bfa68ea4515'
+                        key: {
+                            logical_table_name: 'x_snc_code_graph_h_jump'
+                            col_name_string: 'run'
                         }
                     },
                     {
@@ -8183,6 +9597,7 @@ declare global {
                     {
                         table: 'sys_element_mapping'
                         id: '71bf7d2c9dc14c62bab43cc7f867155f'
+                        deleted: true
                         key: {
                             id: 'da903a6c85b84634ad8045bdbc3df865'
                             table: 'var__m_atf_input_variable_41de4a935332120028bc29cac2dc349a'
@@ -8287,6 +9702,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_index'
+                        id: '72c563bc28174de2ba9e16487d872221'
+                        key: {
+                            logical_table_name: 'x_snc_code_graph_h_node'
+                            col_name_string: 'scope'
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: '72fb69b4d07b489b9aaeb1c46c710816'
                         key: {
@@ -8324,6 +9747,24 @@ declare global {
                         key: {
                             document_key: '6bc7d0350ee346809091e03179386aa9'
                             variable: '90144b535320220002c6435723dc3488'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '73a620013bb09b908d00512a85e45a08'
+                        key: {
+                            list_id: {
+                                id: '7ba6eccd3b709b908d00512a85e45aaa'
+                                key: {
+                                    name: 'x_snc_code_graph_h_finding'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'problem'
                         }
                     },
                     {
@@ -8370,6 +9811,7 @@ declare global {
                     {
                         table: 'sys_element_mapping'
                         id: '744d739ba0484a98bd40f8ab861fdf42'
+                        deleted: true
                         key: {
                             id: '9f10c4e6f6b1489daafd1dfc048716e3'
                             table: 'var__m_atf_input_variable_41de4a935332120028bc29cac2dc349a'
@@ -8480,6 +9922,42 @@ declare global {
                             value: 'awaiting_user'
                             language: 'en'
                             dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '75b6a0013bb09b908d00512a85e45a29'
+                        key: {
+                            list_id: {
+                                id: 'f5b6a0013bb09b908d00512a85e45a26'
+                                key: {
+                                    name: 'x_snc_code_graph_h_node'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'artefact_name'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '75b6a0013bb09b908d00512a85e45a2a'
+                        key: {
+                            list_id: {
+                                id: 'f5b6a0013bb09b908d00512a85e45a26'
+                                key: {
+                                    name: 'x_snc_code_graph_h_node'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'artefact_updated_on'
                         }
                     },
                     {
@@ -8626,6 +10104,7 @@ declare global {
                     {
                         table: 'sys_element_mapping'
                         id: '76eb635191994056a4f077880fc5b357'
+                        deleted: true
                         key: {
                             id: 'b9bc2c9b4eaf4d57a01b9ba8cf15fe0f'
                             table: 'var__m_atf_input_variable_41de4a935332120028bc29cac2dc349a'
@@ -8923,6 +10402,59 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_list_element'
+                        id: '7ba620013bb09b908d00512a85e45a07'
+                        key: {
+                            list_id: {
+                                id: '7ba6eccd3b709b908d00512a85e45aaa'
+                                key: {
+                                    name: 'x_snc_code_graph_h_finding'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'node'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '7ba620013bb09b908d00512a85e45a08'
+                        key: {
+                            list_id: {
+                                id: '7ba6eccd3b709b908d00512a85e45aaa'
+                                key: {
+                                    name: 'x_snc_code_graph_h_finding'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'rule'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list'
+                        id: '7ba6eccd3b709b908d00512a85e45aaa'
+                        key: {
+                            name: 'x_snc_code_graph_h_finding'
+                            view: {
+                                id: 'Default view'
+                                key: {
+                                    name: 'NULL'
+                                }
+                            }
+                            sys_domain: 'global'
+                            element: 'NULL'
+                            relationship: 'NULL'
+                            parent: 'NULL'
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: '7bb2210fce1e495796e69406c12be942'
                         key: {
@@ -8999,6 +10531,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_index'
+                        id: '7d509d635ad548f0ab7cc64e622bea32'
+                        key: {
+                            logical_table_name: 'x_snc_code_graph_h_node'
+                            col_name_string: 'artefact'
+                        }
+                    },
+                    {
                         table: 'sys_element_mapping'
                         id: '7d5f9af68b194514bbec4745a84d3e46'
                         key: {
@@ -9021,6 +10561,59 @@ declare global {
                         key: {
                             document_key: 'd3bd25afac91459fa813a24079d87d44'
                             variable: '9024a37f671003007ba405225685efe5'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '7db6a0013bb09b908d00512a85e45a28'
+                        key: {
+                            list_id: {
+                                id: 'f5b6a0013bb09b908d00512a85e45a26'
+                                key: {
+                                    name: 'x_snc_code_graph_h_node'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'artefact'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: '7db6a0013bb09b908d00512a85e45a29'
+                        key: {
+                            list_id: {
+                                id: 'f5b6a0013bb09b908d00512a85e45a26'
+                                key: {
+                                    name: 'x_snc_code_graph_h_node'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'artefact_table'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list'
+                        id: '7db6a0013bb09b908d00512a85e45a59'
+                        key: {
+                            name: 'x_snc_code_graph_h_jump'
+                            view: {
+                                id: 'Default view'
+                                key: {
+                                    name: 'NULL'
+                                }
+                            }
+                            sys_domain: 'global'
+                            element: 'NULL'
+                            relationship: 'NULL'
+                            parent: 'NULL'
                         }
                     },
                     {
@@ -9056,6 +10649,14 @@ declare global {
                             }
                             element: 'function_name'
                             position: '3'
+                        }
+                    },
+                    {
+                        table: 'sys_index'
+                        id: '7e3acba7afac424fb647ef04c1a5def4'
+                        key: {
+                            logical_table_name: 'x_snc_code_graph_h_finding'
+                            col_name_string: 'decision'
                         }
                     },
                     {
@@ -9274,6 +10875,14 @@ declare global {
                             }
                             element: 'worst_severity'
                             position: '8'
+                        }
+                    },
+                    {
+                        table: 'sys_index'
+                        id: '81dff6bbc2cc49a78835e890ebec55a9'
+                        key: {
+                            logical_table_name: 'x_snc_code_graph_h_interaction'
+                            col_name_string: 'request'
                         }
                     },
                     {
@@ -9588,6 +11197,19 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_security_acl_role'
+                        id: '8842e4893bfc5b908d00512a85e45a84'
+                        key: {
+                            sys_security_acl: '6e13fff463604589aeb03899e4babb17'
+                            sys_user_role: {
+                                id: '7fcaa702933002009c8579b4f47ffbde'
+                                key: {
+                                    name: 'snc_internal'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sn_aia_agent_tool_m2m'
                         id: '88858406bfb048a5ae5e45f40fabc42a'
                         key: {
@@ -9610,6 +11232,14 @@ declare global {
                         key: {
                             name: 'x_snc_code_graph_h_entry_point'
                             element: 'request'
+                        }
+                    },
+                    {
+                        table: 'sys_index'
+                        id: '88a3675354fb447097f6b25e4251cbc8'
+                        key: {
+                            logical_table_name: 'x_snc_code_graph_h_evidence'
+                            col_name_string: 'source_record'
                         }
                     },
                     {
@@ -9710,6 +11340,23 @@ declare global {
                         key: {
                             document_key: 'dbb5dfadac6b45419491872e3e0c4880'
                             variable: '989d9e235324220002c6435723dc3484'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list'
+                        id: '8ab6a0013bb09b908d00512a85e45ac1'
+                        key: {
+                            name: 'x_snc_code_graph_h_report'
+                            view: {
+                                id: 'Default view'
+                                key: {
+                                    name: 'NULL'
+                                }
+                            }
+                            sys_domain: 'global'
+                            element: 'NULL'
+                            relationship: 'NULL'
+                            parent: 'NULL'
                         }
                     },
                     {
@@ -10019,6 +11666,23 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_list'
+                        id: '8eb6a0013bb09b908d00512a85e45a7f'
+                        key: {
+                            name: 'x_snc_code_graph_h_trigger'
+                            view: {
+                                id: 'Default view'
+                                key: {
+                                    name: 'NULL'
+                                }
+                            }
+                            sys_domain: 'global'
+                            element: 'NULL'
+                            relationship: 'NULL'
+                            parent: 'NULL'
+                        }
+                    },
+                    {
                         table: 'sys_ui_section'
                         id: '8ebfc81a607649dcba6d5b0bda6d19f9'
                         key: {
@@ -10221,6 +11885,7 @@ declare global {
                     {
                         table: 'sys_element_mapping'
                         id: '9136afcd64644db88e3892241721a66b'
+                        deleted: true
                         key: {
                             id: 'b7d18256edfa4c6c8b94ce7f401abca2'
                             table: 'var__m_atf_input_variable_41de4a935332120028bc29cac2dc349a'
@@ -11117,12 +12782,38 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_index'
+                        id: '9d472220280c40e085b5cccf1d6e3579'
+                        key: {
+                            logical_table_name: 'x_snc_code_graph_h_trig_br'
+                            col_name_string: 'business_rule'
+                        }
+                    },
+                    {
                         table: 'sys_element_mapping'
                         id: '9e5de94233f94e9e99d5dffa7e61174c'
+                        deleted: true
                         key: {
                             id: '74ba107a965e43cd9a301c51af22ca2b'
                             table: 'var__m_atf_input_variable_41de4a935332120028bc29cac2dc349a'
                             field: 'script'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list'
+                        id: '9ea62ccd3b709b908d00512a85e45aae'
+                        key: {
+                            name: 'x_snc_code_graph_h_rule'
+                            view: {
+                                id: 'Default view'
+                                key: {
+                                    name: 'NULL'
+                                }
+                            }
+                            sys_domain: 'global'
+                            element: 'NULL'
+                            relationship: 'NULL'
+                            parent: 'NULL'
                         }
                     },
                     {
@@ -11206,6 +12897,7 @@ declare global {
                     {
                         table: 'sys_element_mapping'
                         id: 'a0bc9894d95549df91b4b81102d21c13'
+                        deleted: true
                         key: {
                             id: 'f96663116de24470b91da144388f3b4d'
                             table: 'var__m_atf_input_variable_41de4a935332120028bc29cac2dc349a'
@@ -11408,6 +13100,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_index'
+                        id: 'a3f6e25274ac469b839b033a1280635f'
+                        key: {
+                            logical_table_name: 'x_snc_code_graph_h_jump'
+                            col_name_string: 'from_node'
+                        }
+                    },
+                    {
                         table: 'sn_aia_agent_tool_m2m'
                         id: 'a3ff253cb020476588a51e679827c09c'
                         key: {
@@ -11452,6 +13152,23 @@ declare global {
                         key: {
                             document_key: '8427490066604cedba95f6aa67c86156'
                             variable: '989d9e235324220002c6435723dc3484'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list'
+                        id: 'a48620cd3b709b908d00512a85e45ae7'
+                        key: {
+                            name: 'x_snc_code_graph_h_entry_point'
+                            view: {
+                                id: 'Default view'
+                                key: {
+                                    name: 'NULL'
+                                }
+                            }
+                            sys_domain: 'global'
+                            element: 'NULL'
+                            relationship: 'NULL'
+                            parent: 'NULL'
                         }
                     },
                     {
@@ -11706,6 +13423,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_index'
+                        id: 'a746994da5d54249aacd96186dbc5969'
+                        key: {
+                            logical_table_name: 'x_snc_code_graph_h_finding'
+                            col_name_string: 'run'
+                        }
+                    },
+                    {
                         table: 'sys_choice'
                         id: 'a76a6fd400d846a9bdbcc1e8a75c1622'
                         key: {
@@ -11867,6 +13592,7 @@ declare global {
                     {
                         table: 'sys_element_mapping'
                         id: 'aabcc95ab29a44d591d6c939fd7537cf'
+                        deleted: true
                         key: {
                             id: 'c11e85ad419e45f9962b0db496bc844d'
                             table: 'var__m_atf_input_variable_41de4a935332120028bc29cac2dc349a'
@@ -11991,6 +13717,23 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_list'
+                        id: 'ac8660cd3b709b908d00512a85e45a80'
+                        key: {
+                            name: 'x_snc_code_graph_h_interaction'
+                            view: {
+                                id: 'Default view'
+                                key: {
+                                    name: 'NULL'
+                                }
+                            }
+                            sys_domain: 'global'
+                            element: 'NULL'
+                            relationship: 'NULL'
+                            parent: 'NULL'
+                        }
+                    },
+                    {
                         table: 'sys_variable_value'
                         id: 'acac4fd5280347009aa54513b7f0c108'
                         key: {
@@ -12059,6 +13802,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_index'
+                        id: 'ae0669e852ad42908cdfe6e4455b7db5'
+                        key: {
+                            logical_table_name: 'x_snc_code_graph_h_jump'
+                            col_name_string: 'to_node'
+                        }
+                    },
+                    {
                         table: 'sn_aia_version'
                         id: 'ae20d7bd6d144dc6bd0a92beb91a0e3d'
                         key: {
@@ -12077,6 +13828,7 @@ declare global {
                     {
                         table: 'sys_element_mapping'
                         id: 'ae8f3b4bc5ae406f943f9be46e59df78'
+                        deleted: true
                         key: {
                             id: '8427490066604cedba95f6aa67c86156'
                             table: 'var__m_atf_input_variable_41de4a935332120028bc29cac2dc349a'
@@ -12298,6 +14050,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_index'
+                        id: 'b16c3e9a08c74db79c205eb97129d0af'
+                        key: {
+                            logical_table_name: 'x_snc_code_graph_h_decision'
+                            col_name_string: 'artefact'
+                        }
+                    },
+                    {
                         table: 'sys_agent_access_role_mapping'
                         id: 'b1760703662f4f06940c7826bc153279'
                         key: {
@@ -12321,6 +14081,60 @@ declare global {
                         key: {
                             name: 'x_snc_code_graph_h_request'
                             element: 'application'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: 'b1b6a0013bb09b908d00512a85e45a50'
+                        key: {
+                            list_id: {
+                                id: 'f5b6a0013bb09b908d00512a85e45a26'
+                                key: {
+                                    name: 'x_snc_code_graph_h_node'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'code_fingerprint'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: 'b1b6a0013bb09b908d00512a85e45a51'
+                        key: {
+                            list_id: {
+                                id: 'f5b6a0013bb09b908d00512a85e45a26'
+                                key: {
+                                    name: 'x_snc_code_graph_h_node'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'field_name'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: 'b1b6a0013bb09b908d00512a85e45a52'
+                        key: {
+                            list_id: {
+                                id: 'f5b6a0013bb09b908d00512a85e45a26'
+                                key: {
+                                    name: 'x_snc_code_graph_h_node'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'line_end'
                         }
                     },
                     {
@@ -12596,6 +14410,19 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_security_acl_role'
+                        id: 'b732a4893bfc5b908d00512a85e45a94'
+                        key: {
+                            sys_security_acl: '448cb05c72d248308479c7c83f73421d'
+                            sys_user_role: {
+                                id: '7fcaa702933002009c8579b4f47ffbde'
+                                key: {
+                                    name: 'snc_internal'
+                                }
+                            }
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: 'b75b3c123b84414982b307f2df22ec23'
                         key: {
@@ -12652,6 +14479,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_index'
+                        id: 'b83f4451c72f455d822f70ccf8ca7829'
+                        key: {
+                            logical_table_name: 'x_snc_code_graph_h_evidence'
+                            col_name_string: 'node'
+                        }
+                    },
+                    {
                         table: 'sys_dictionary'
                         id: 'b84aa6a361924aa3ad4aa0efd37fa7e0'
                         key: {
@@ -12662,6 +14497,7 @@ declare global {
                     {
                         table: 'sys_element_mapping'
                         id: 'b87c5d693da8462e98fa89627f355541'
+                        deleted: true
                         key: {
                             id: '0dc6acbf463d4b3db8fcd38e0bee0cfe'
                             table: 'var__m_atf_input_variable_41de4a935332120028bc29cac2dc349a'
@@ -12801,8 +14637,63 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_list_element'
+                        id: 'b9b6a0013bb09b908d00512a85e45a50'
+                        key: {
+                            list_id: {
+                                id: 'f5b6a0013bb09b908d00512a85e45a26'
+                                key: {
+                                    name: 'x_snc_code_graph_h_node'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'depth'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: 'b9b6a0013bb09b908d00512a85e45a51'
+                        key: {
+                            list_id: {
+                                id: 'f5b6a0013bb09b908d00512a85e45a26'
+                                key: {
+                                    name: 'x_snc_code_graph_h_node'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'function_name'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: 'b9b6a0013bb09b908d00512a85e45a52'
+                        key: {
+                            list_id: {
+                                id: 'f5b6a0013bb09b908d00512a85e45a26'
+                                key: {
+                                    name: 'x_snc_code_graph_h_node'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'line_start'
+                        }
+                    },
+                    {
                         table: 'sys_element_mapping'
                         id: 'ba8071f8e0a94616ac151fbf66c42ac2'
+                        deleted: true
                         key: {
                             id: 'd5a699f6fe0f472c8005a5d476d9055a'
                             table: 'var__m_atf_input_variable_41de4a935332120028bc29cac2dc349a'
@@ -12818,8 +14709,17 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_index'
+                        id: 'bacda77329eb429995f7afc9918d986e'
+                        key: {
+                            logical_table_name: 'x_snc_code_graph_h_entry_point'
+                            col_name_string: 'request'
+                        }
+                    },
+                    {
                         table: 'sys_element_mapping'
                         id: 'bb08f953155b4e1492e9fcd4168ca6e2'
+                        deleted: true
                         key: {
                             id: '01523cd1546a494c963b5b5087746b84'
                             table: 'var__m_atf_input_variable_41de4a935332120028bc29cac2dc349a'
@@ -12932,6 +14832,14 @@ declare global {
                             value: 'skipped'
                             language: 'en'
                             dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_index'
+                        id: 'bbe1e7ff070d4aec93a93758fb64101f'
+                        key: {
+                            logical_table_name: 'x_snc_code_graph_h_app_team'
+                            col_name_string: 'application'
                         }
                     },
                     {
@@ -13394,6 +15302,23 @@ declare global {
                             }
                             element: '.end_split'
                             position: '9'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list'
+                        id: 'c2b6a0013bb09b908d00512a85e45ab4'
+                        key: {
+                            name: 'x_snc_code_graph_h_evidence'
+                            view: {
+                                id: 'Default view'
+                                key: {
+                                    name: 'NULL'
+                                }
+                            }
+                            sys_domain: 'global'
+                            element: 'NULL'
+                            relationship: 'NULL'
+                            parent: 'NULL'
                         }
                     },
                     {
@@ -14037,6 +15962,7 @@ declare global {
                     {
                         table: 'sys_element_mapping'
                         id: 'ce93188f0b6a460f879f80ee91a9655f'
+                        deleted: true
                         key: {
                             id: '98a3f8c73d484b59932a293f3b819f0e'
                             table: 'var__m_atf_input_variable_41de4a935332120028bc29cac2dc349a'
@@ -14559,6 +16485,14 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_index'
+                        id: 'd703c533c57d4b4fb837abc208244e74'
+                        key: {
+                            logical_table_name: 'x_snc_code_graph_h_evidence'
+                            col_name_string: 'run'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: 'd73fe1de1caf4a8c93364643af9dbcca'
                         key: {
@@ -14574,6 +16508,78 @@ declare global {
                             name: 'x_snc_code_graph_h_request'
                             element: 'max_depth'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: 'd7a6accd3b709b908d00512a85e45aee'
+                        key: {
+                            list_id: {
+                                id: '1ba6accd3b709b908d00512a85e45aeb'
+                                key: {
+                                    name: 'x_snc_code_graph_h_decision'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'artefact'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: 'd7a6accd3b709b908d00512a85e45aef'
+                        key: {
+                            list_id: {
+                                id: '1ba6accd3b709b908d00512a85e45aeb'
+                                key: {
+                                    name: 'x_snc_code_graph_h_decision'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'decided_by'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: 'd7a6accd3b709b908d00512a85e45af0'
+                        key: {
+                            list_id: {
+                                id: '1ba6accd3b709b908d00512a85e45aeb'
+                                key: {
+                                    name: 'x_snc_code_graph_h_decision'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'finding_key'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: 'd7a6accd3b709b908d00512a85e45af1'
+                        key: {
+                            list_id: {
+                                id: '1ba6accd3b709b908d00512a85e45aeb'
+                                key: {
+                                    name: 'x_snc_code_graph_h_decision'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'rule'
                         }
                     },
                     {
@@ -14752,6 +16758,14 @@ declare global {
                             }
                             element: 'rule'
                             position: '8'
+                        }
+                    },
+                    {
+                        table: 'sys_index'
+                        id: 'da47197640314e8da76682ff1cc9bb6d'
+                        key: {
+                            logical_table_name: 'x_snc_code_graph_h_decision'
+                            col_name_string: 'team'
                         }
                     },
                     {
@@ -15285,6 +17299,104 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_index'
+                        id: 'df99df94fa5b4bfabda202f8e78e2989'
+                        key: {
+                            logical_table_name: 'x_snc_code_graph_h_trig_br'
+                            col_name_string: 'trigger_point'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: 'dfa6accd3b709b908d00512a85e45aed'
+                        key: {
+                            list_id: {
+                                id: '1ba6accd3b709b908d00512a85e45aeb'
+                                key: {
+                                    name: 'x_snc_code_graph_h_decision'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'active'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: 'dfa6accd3b709b908d00512a85e45aee'
+                        key: {
+                            list_id: {
+                                id: '1ba6accd3b709b908d00512a85e45aeb'
+                                key: {
+                                    name: 'x_snc_code_graph_h_decision'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'artefact_table'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: 'dfa6accd3b709b908d00512a85e45aef'
+                        key: {
+                            list_id: {
+                                id: '1ba6accd3b709b908d00512a85e45aeb'
+                                key: {
+                                    name: 'x_snc_code_graph_h_decision'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'decision'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: 'dfa6accd3b709b908d00512a85e45af0'
+                        key: {
+                            list_id: {
+                                id: '1ba6accd3b709b908d00512a85e45aeb'
+                                key: {
+                                    name: 'x_snc_code_graph_h_decision'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'reason'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: 'dfa6accd3b709b908d00512a85e45af1'
+                        key: {
+                            list_id: {
+                                id: '1ba6accd3b709b908d00512a85e45aeb'
+                                key: {
+                                    name: 'x_snc_code_graph_h_decision'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'team'
+                        }
+                    },
+                    {
                         table: 'sys_ui_element'
                         id: 'dfdebc95dc7c48c18bfe67cc2ef9bc51'
                         key: {
@@ -15320,6 +17432,96 @@ declare global {
                         key: {
                             document_key: '420d917721484a83bc3bf8a9799ee8b1'
                             variable: '42f2564b73031300440211d8faf6a777'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: 'e08660cd3b709b908d00512a85e45a69'
+                        key: {
+                            list_id: {
+                                id: '608660cd3b709b908d00512a85e45a67'
+                                key: {
+                                    name: 'x_snc_code_graph_h_run'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'baseline_run'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: 'e08660cd3b709b908d00512a85e45a6a'
+                        key: {
+                            list_id: {
+                                id: '608660cd3b709b908d00512a85e45a67'
+                                key: {
+                                    name: 'x_snc_code_graph_h_run'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'ended_at'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: 'e08660cd3b709b908d00512a85e45a6b'
+                        key: {
+                            list_id: {
+                                id: '608660cd3b709b908d00512a85e45a67'
+                                key: {
+                                    name: 'x_snc_code_graph_h_run'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'log_window_end'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: 'e08660cd3b709b908d00512a85e45a6c'
+                        key: {
+                            list_id: {
+                                id: '608660cd3b709b908d00512a85e45a67'
+                                key: {
+                                    name: 'x_snc_code_graph_h_run'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'mode'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: 'e08660cd3b709b908d00512a85e45a6d'
+                        key: {
+                            list_id: {
+                                id: '608660cd3b709b908d00512a85e45a67'
+                                key: {
+                                    name: 'x_snc_code_graph_h_run'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'node_count'
                         }
                     },
                     {
@@ -15715,6 +17917,7 @@ declare global {
                     {
                         table: 'sys_element_mapping'
                         id: 'e66a1d0c339542e4b59635fe0a090944'
+                        deleted: true
                         key: {
                             id: '2f5cddfad48e42f98cae8c69db2d8979'
                             table: 'var__m_atf_input_variable_41de4a935332120028bc29cac2dc349a'
@@ -15790,6 +17993,114 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_list_element'
+                        id: 'e88660cd3b709b908d00512a85e45a5c'
+                        key: {
+                            list_id: {
+                                id: 'a48620cd3b709b908d00512a85e45ae7'
+                                key: {
+                                    name: 'x_snc_code_graph_h_entry_point'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'ep_order'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: 'e88660cd3b709b908d00512a85e45a68'
+                        key: {
+                            list_id: {
+                                id: '608660cd3b709b908d00512a85e45a67'
+                                key: {
+                                    name: 'x_snc_code_graph_h_run'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'announcement_cursor'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: 'e88660cd3b709b908d00512a85e45a69'
+                        key: {
+                            list_id: {
+                                id: '608660cd3b709b908d00512a85e45a67'
+                                key: {
+                                    name: 'x_snc_code_graph_h_run'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'crawl_state'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: 'e88660cd3b709b908d00512a85e45a6a'
+                        key: {
+                            list_id: {
+                                id: '608660cd3b709b908d00512a85e45a67'
+                                key: {
+                                    name: 'x_snc_code_graph_h_run'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'jump_count'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: 'e88660cd3b709b908d00512a85e45a6b'
+                        key: {
+                            list_id: {
+                                id: '608660cd3b709b908d00512a85e45a67'
+                                key: {
+                                    name: 'x_snc_code_graph_h_run'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'log_window_start'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: 'e88660cd3b709b908d00512a85e45a6c'
+                        key: {
+                            list_id: {
+                                id: '608660cd3b709b908d00512a85e45a67'
+                                key: {
+                                    name: 'x_snc_code_graph_h_run'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'mode_switches'
+                        }
+                    },
+                    {
                         table: 'sys_variable_value'
                         id: 'e8e357e3980d4f1aa47a3062d271f2f2'
                         key: {
@@ -15803,6 +18114,14 @@ declare global {
                         key: {
                             name: 'x_snc_code_graph_h_run'
                             element: 'phase'
+                        }
+                    },
+                    {
+                        table: 'sys_index'
+                        id: 'e94e29083e7b465aa159cac0851b2011'
+                        key: {
+                            logical_table_name: 'x_snc_code_graph_h_finding'
+                            col_name_string: 'rule'
                         }
                     },
                     {
@@ -15842,6 +18161,14 @@ declare global {
                             value: 'unresolved_assertion'
                             language: 'en'
                             dependent_value: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_index'
+                        id: 'e9ffc27db5004253b934fa45c291a765'
+                        key: {
+                            logical_table_name: 'x_snc_code_graph_h_trigger'
+                            col_name_string: 'node'
                         }
                     },
                     {
@@ -16070,6 +18397,14 @@ declare global {
                             name: 'x_snc_code_graph_h_run'
                             element: 'truncated_reason'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_index'
+                        id: 'ee1d1db9fdb14282b1bee0ffb0418606'
+                        key: {
+                            logical_table_name: 'x_snc_code_graph_h_run'
+                            col_name_string: 'baseline_run'
                         }
                     },
                     {
@@ -16598,12 +18933,83 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_list_element'
+                        id: 'f5a6a8cd3b709b908d00512a85e45aad'
+                        key: {
+                            list_id: {
+                                id: '31a6a8cd3b709b908d00512a85e45aab'
+                                key: {
+                                    name: 'x_snc_code_graph_h_app_team'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'active'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: 'f5a6a8cd3b709b908d00512a85e45aae'
+                        key: {
+                            list_id: {
+                                id: '31a6a8cd3b709b908d00512a85e45aab'
+                                key: {
+                                    name: 'x_snc_code_graph_h_app_team'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'team'
+                        }
+                    },
+                    {
                         table: 'sys_documentation'
                         id: 'f5adb5e64b9146ac9758545418a90ee7'
                         key: {
                             name: 'x_snc_code_graph_h_rule'
                             element: 'NULL'
                             language: 'en'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list'
+                        id: 'f5b6a0013bb09b908d00512a85e45a26'
+                        key: {
+                            name: 'x_snc_code_graph_h_node'
+                            view: {
+                                id: 'Default view'
+                                key: {
+                                    name: 'NULL'
+                                }
+                            }
+                            sys_domain: 'global'
+                            element: 'NULL'
+                            relationship: 'NULL'
+                            parent: 'NULL'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: 'f5b6a0013bb09b908d00512a85e45a5b'
+                        key: {
+                            list_id: {
+                                id: '7db6a0013bb09b908d00512a85e45a59'
+                                key: {
+                                    name: 'x_snc_code_graph_h_jump'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'call_expression'
                         }
                     },
                     {
@@ -16775,6 +19181,14 @@ declare global {
                             }
                             element: 'code_fingerprint'
                             position: '14'
+                        }
+                    },
+                    {
+                        table: 'sys_index'
+                        id: 'f7a5a9059a014408878024dd504588c6'
+                        key: {
+                            logical_table_name: 'x_snc_code_graph_h_app_team'
+                            col_name_string: 'team'
                         }
                     },
                     {
@@ -17112,6 +19526,42 @@ declare global {
                         }
                     },
                     {
+                        table: 'sys_ui_list_element'
+                        id: 'fda6a8cd3b709b908d00512a85e45aad'
+                        key: {
+                            list_id: {
+                                id: '31a6a8cd3b709b908d00512a85e45aab'
+                                key: {
+                                    name: 'x_snc_code_graph_h_app_team'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'application'
+                        }
+                    },
+                    {
+                        table: 'sys_ui_list_element'
+                        id: 'fdb6a0013bb09b908d00512a85e45a5b'
+                        key: {
+                            list_id: {
+                                id: '7db6a0013bb09b908d00512a85e45a59'
+                                key: {
+                                    name: 'x_snc_code_graph_h_jump'
+                                    view: 'Default view'
+                                    sys_domain: 'global'
+                                    element: 'NULL'
+                                    relationship: 'NULL'
+                                    parent: 'NULL'
+                                }
+                            }
+                            element: 'condition_text'
+                        }
+                    },
+                    {
                         table: 'sys_security_acl_role'
                         id: 'fdd6daf981e74b08ace24668e08d7059'
                         key: {
@@ -17166,6 +19616,14 @@ declare global {
                             }
                             element: 'avg_ms'
                             position: '10'
+                        }
+                    },
+                    {
+                        table: 'sys_index'
+                        id: 'fe3ee0fc5ab647f5b8110e7840df060b'
+                        key: {
+                            logical_table_name: 'x_snc_code_graph_h_node'
+                            col_name_string: 'reused_from_run'
                         }
                     },
                     {
@@ -17226,6 +19684,19 @@ declare global {
                         key: {
                             document_key: '22ff1ec05f644e2bb0d38d44b48ccc3e'
                             variable: '42f2564b73031300440211d8faf6a777'
+                        }
+                    },
+                    {
+                        table: 'sys_security_acl_role'
+                        id: 'ff3264893bfc5b908d00512a85e45a85'
+                        key: {
+                            sys_security_acl: '36431542c2c143c882aa5c2f74a42847'
+                            sys_user_role: {
+                                id: '7fcaa702933002009c8579b4f47ffbde'
+                                key: {
+                                    name: 'snc_internal'
+                                }
+                            }
                         }
                     },
                     {

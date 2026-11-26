@@ -23,28 +23,14 @@ Test(
                 active: true,
                 client_callable: false,
                 sys_scope: '3ea29ff83b341b908d00512a85e45a8c',
-                script: `var CGHPCorrFixA = Class.create();
-CGHPCorrFixA.prototype = {
-  initialize: function() {},
-  top: function() { this.a1(); this.b1(); },
-  a1: function() { this.a2(); },
-  a2: function() { this.a3(); },
-  a3: function() { var g = new GlideRecord('x_snc_code_graph_h_rule'); g.query(); },
-  b1: function() { var h = new GlideRecord('x_snc_code_graph_h_rule'); h.addQuery('active', true); h.setLimit(5); h.query(); while (h.next()) { gs.info('x'); } },
-  dup: function() { for (var i = 0; i < 2; i++) { var q = new GlideRecord('x_snc_code_graph_h_rule'); q.get('a'); q.get('b'); } },
-  inner: function() { function nested() { var z = new GlideRecord('x_snc_code_graph_h_rule'); z.query(); } return 1; },
-  boom: function() { new CGHPMissingOne().x(); new CGHPMissingTwo().y(); new CGHPMissingThree().z(); this.b1(); this.dup(); },
-  type: 'CGHPCorrFixA'
-};`,
+                script: 'var CGHPCorrFixA ',
             },
-            assert: 'record_successfully_inserted',
         })
 
         // ---------- 1) T4: depth limit cuts one branch only ----------
         atf.server.runServerSideScript({
             $id: Now.ID['cghp_corr_t4'],
-            script: `
-(function(outputs, steps, params, stepResult, assertEqual) {
+            script: `(function(outputs, steps, params, stepResult, assertEqual) {
     /* Leftover guard: a fixture left behind by an earlier run (ATF rollback failure) would be resolved by name */
     var LEFTOVER_SI = ['CGHPCorrFixA'];
     for (var lfi = 0; lfi < LEFTOVER_SI.length; lfi++) {
@@ -138,15 +124,13 @@ CGHPCorrFixA.prototype = {
     assertEqual({ name: 'no pending_user jumps', shouldbe: 0, value: got.pending_jumps });
     assertEqual({ name: 'exactly one hard_stop', shouldbe: 1, value: got.hard_stops });
     return true;
-})(outputs, steps, params, stepResult, assertEqual);
-`,
+})(outputs, steps, params, stepResult, assertEqual);`,
         })
 
         // ---------- 2) O1 + O3: leaves do not consume max_nodes, leaf jumps end skipped ----------
         atf.server.runServerSideScript({
             $id: Now.ID['cghp_corr_o1_o3'],
-            script: `
-(function(outputs, steps, params, stepResult, assertEqual) {
+            script: `(function(outputs, steps, params, stepResult, assertEqual) {
     var APP = '3ea29ff83b341b908d00512a85e45a8c';
     var si = new GlideRecord('sys_script_include');
     si.addQuery('name', 'CGHPCorrFixA');
@@ -219,15 +203,13 @@ CGHPCorrFixA.prototype = {
     assertEqual({ name: 'no pending_user jumps after finish', shouldbe: 0, value: got.pending_jumps });
     assertEqual({ name: 'leaf jumps skipped', shouldbe: 3, value: got.skipped_leaf_jumps });
     return true;
-})(outputs, steps, params, stepResult, assertEqual);
-`,
+})(outputs, steps, params, stepResult, assertEqual);`,
         })
 
         // ---------- 3) T7: exclusive slices and dedupe ----------
         atf.server.runServerSideScript({
             $id: Now.ID['cghp_corr_t7'],
-            script: `
-(function(outputs, steps, params, stepResult, assertEqual) {
+            script: `(function(outputs, steps, params, stepResult, assertEqual) {
     var APP = '3ea29ff83b341b908d00512a85e45a8c';
     var si = new GlideRecord('sys_script_include');
     si.addQuery('name', 'CGHPCorrFixA');
@@ -306,15 +288,13 @@ CGHPCorrFixA.prototype = {
     assertEqual({ name: 'one PERF-QUERY-IN-LOOP (deduped)', shouldbe: 1, value: got.dup_query_in_loop });
     assertEqual({ name: 'one trigger point for dup (deduped)', shouldbe: 1, value: got.dup_triggers });
     return true;
-})(outputs, steps, params, stepResult, assertEqual);
-`,
+})(outputs, steps, params, stepResult, assertEqual);`,
         })
 
         // ---------- 4) T5: status transitions outside the engine are refused ----------
         atf.server.runServerSideScript({
             $id: Now.ID['cghp_corr_t5'],
-            script: `
-(function(outputs, steps, params, stepResult, assertEqual) {
+            script: `(function(outputs, steps, params, stepResult, assertEqual) {
     var APP = '3ea29ff83b341b908d00512a85e45a8c';
     var REQ = 'x_snc_code_graph_h_request';
 
@@ -378,8 +358,7 @@ CGHPCorrFixA.prototype = {
     assertEqual({ name: 'draft -> completed refused', shouldbe: 'draft', value: got.draft_after });
     assertEqual({ name: 'STATE blocks logged', shouldbe: true, value: got.blocked >= 2 });
     return true;
-})(outputs, steps, params, stepResult, assertEqual);
-`,
+})(outputs, steps, params, stepResult, assertEqual);`,
         })
     }
 )

@@ -24,6 +24,7 @@ Test(
             firstName: 'CGHP',
             lastName: 'Analyst Test',
             roles: [analystRole, SCRIPT_INCLUDE_ADMIN_ROLE],
+            fieldValues: {},
         })
 
         // 1. Draft request on a Script Include artefact
@@ -37,7 +38,6 @@ Test(
                 artefact_table: 'sys_script_include',
                 artefact: CGHP_SECURITY_SI,
             },
-            assert: 'record_successfully_inserted',
         })
 
         atf.server.recordValidation({
@@ -45,7 +45,9 @@ Test(
             table: 'x_snc_code_graph_h_request',
             recordId: req.record_id,
             fieldValues: 'analysis_status=draft^state=1^rulebook_version=1.0',
-            assert: 'record_validated',
+            timeout: {
+                seconds: 5,
+            },
         })
 
         // 2. Negative R2: "all functions" must be refused
@@ -73,7 +75,6 @@ Test(
                 language: 'server',
                 role: 'body',
             },
-            assert: 'record_successfully_inserted',
         })
 
         // 4. R7: looser limit is clamped back to the ceiling (6)
@@ -82,7 +83,6 @@ Test(
             table: 'x_snc_code_graph_h_request',
             recordId: req.record_id,
             fieldValues: { max_depth: 20 },
-            assert: 'record_successfully_updated',
         })
 
         atf.server.recordValidation({
@@ -90,7 +90,9 @@ Test(
             table: 'x_snc_code_graph_h_request',
             recordId: req.record_id,
             fieldValues: 'max_depth=6',
-            assert: 'record_validated',
+            timeout: {
+                seconds: 5,
+            },
         })
 
         // 5. Start gate: leaving Draft validates and snapshots
@@ -99,7 +101,6 @@ Test(
             table: 'x_snc_code_graph_h_request',
             recordId: req.record_id,
             fieldValues: { analysis_status: 'running' },
-            assert: 'record_successfully_updated',
         })
 
         atf.server.recordValidation({
@@ -107,14 +108,15 @@ Test(
             table: 'x_snc_code_graph_h_request',
             recordId: req.record_id,
             fieldValues: 'analysis_status=running^state=2^settings_snapshotISNOTEMPTY^blocked_attempts=2',
-            assert: 'record_validated',
+            timeout: {
+                seconds: 5,
+            },
         })
 
         // 6. Trace: blocked attempts and settings snapshot interactions exist
         atf.server.runServerSideScript({
             $id: Now.ID['cghp_qt_check_trace'],
-            script: `
-(function(outputs, steps, params, stepResult, assertEqual) {
+            script: `(function(outputs, steps, params, stepResult, assertEqual) {
     // Request created by the "insert request" step (sys_id of that sys_atf_step record)
     var requestId = steps('285fd947e72c4a9cbbf6db3389139581').record_id;
     var req = new GlideRecord('x_snc_code_graph_h_request');
@@ -137,8 +139,7 @@ Test(
     assertEqual({ name: 'blocked attempts traced', shouldbe: 2, value: blocked });
     assertEqual({ name: 'settings snapshot traced', shouldbe: 1, value: snapshots });
     return true;
-})(outputs, steps, params, stepResult, assertEqual);
-`,
+})(outputs, steps, params, stepResult, assertEqual);`,
         })
     }
 )

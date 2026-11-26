@@ -11,4 +11,5 @@ export const CGHPRulebook = ScriptInclude({
     accessibleFrom: 'package_private',
     clientCallable: false,
     active: true,
+    mobileCallable: false,
 })

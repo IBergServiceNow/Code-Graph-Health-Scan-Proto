@@ -9,45 +9,6 @@ import { analystRole } from '../security/roles.now'
 // script_include_admin role (needed to read Script Include artefacts, S1)
 const SCRIPT_INCLUDE_ADMIN_ROLE = 'af19ae3e0a0a0b580182fee3baf519a9'
 
-const FIXTURE_V1 = `var CGHPBaseFixture = Class.create();
-CGHPBaseFixture.prototype = {
-  initialize: function() {},
-  scan: function() {
-    var a = new GlideRecord('x_snc_code_graph_h_app_team');
-    a.addQuery('active', true);
-    a.setLimit(10);
-    a.query();
-    while (a.next()) {
-      var r = new GlideRecord('x_snc_code_graph_h_rule');
-      r.get(a.getValue('team'));
-    }
-    var c = new GlideRecord('x_snc_code_graph_h_rule');
-    c.query();
-    return c.getRowCount();
-  },
-  type: 'CGHPBaseFixture'
-};`
-
-const FIXTURE_V2 = `var CGHPBaseFixture = Class.create();
-CGHPBaseFixture.prototype = {
-  initialize: function() {},
-  scan: function() {
-    var a = new GlideRecord('x_snc_code_graph_h_app_team');
-    a.addQuery('active', true);
-    a.setLimit(10);
-    a.query();
-    while (a.next()) {
-      var r = new GlideRecord('x_snc_code_graph_h_rule');
-      r.get(a.getValue('team'));
-    }
-    var g = new GlideAggregate('x_snc_code_graph_h_rule');
-    g.addAggregate('COUNT');
-    g.query();
-    return g.next() ? parseInt(g.getAggregate('COUNT'), 10) : 0;
-  },
-  type: 'CGHPBaseFixture'
-};`
-
 Test(
     {
         $id: Now.ID['cghp_baseline_test'],
@@ -68,9 +29,8 @@ Test(
                 active: true,
                 client_callable: false,
                 sys_scope: '3ea29ff83b341b908d00512a85e45a8c',
-                script: FIXTURE_V1,
+                script: 'var CGHPBaseFixture ',
             },
-            assert: 'record_successfully_inserted',
         })
 
         // Foreign team (the analyst is not a member)
@@ -81,14 +41,12 @@ Test(
                 name: 'CGHP Baseline Test Team',
                 description: 'CGHP baseline test foreign team fixture',
             },
-            assert: 'record_successfully_inserted',
         })
 
         // Foreign-team request on the same fixture artefact with a complete run (admin, plain GlideRecord on app tables)
         atf.server.runServerSideScript({
             $id: Now.ID['cghp_bl_foreign_setup'],
-            script: `
-(function(outputs, steps, params, stepResult, assertEqual) {
+            script: `(function(outputs, steps, params, stepResult, assertEqual) {
     /* Leftover guard: a fixture left behind by an earlier run (ATF rollback failure) would be resolved by name */
     var LEFTOVER = [['sys_script_include', 'CGHPBaseFixture'], ['sys_user_group', 'CGHP Baseline Test Team']];
     for (var lfi = 0; lfi < LEFTOVER.length; lfi++) {
@@ -140,8 +98,7 @@ Test(
     r2.update();
     stepResult.setOutputMessage(JSON.stringify({ foreign_request: r2.getValue('number'), foreign_run: String(runId), group: grp.getUniqueValue() }));
     return true;
-})(outputs, steps, params, stepResult, assertEqual);
-`,
+})(outputs, steps, params, stepResult, assertEqual);`,
         })
 
         // ---------- analyst (non-admin) ----------
@@ -150,13 +107,13 @@ Test(
             firstName: 'CGHP',
             lastName: 'Baseline Analyst',
             roles: [analystRole, SCRIPT_INCLUDE_ADMIN_ROLE],
+            fieldValues: {},
         })
 
         // Run 1 on fixture v1
         atf.server.runServerSideScript({
             $id: Now.ID['cghp_bl_run1'],
-            script: `
-(function(outputs, steps, params, stepResult, assertEqual) {
+            script: `(function(outputs, steps, params, stepResult, assertEqual) {
     /* Leftover guard: a fixture left behind by an earlier run (ATF rollback failure) would be resolved by name */
     var LEFTOVER_SI = ['CGHPBaseFixture'];
     for (var lfi = 0; lfi < LEFTOVER_SI.length; lfi++) {
@@ -227,8 +184,7 @@ Test(
     assertEqual({ name: 'run 1 PERF-QUERY-IN-LOOP', shouldbe: true, value: rules.hasOwnProperty('PERF-QUERY-IN-LOOP') });
     assertEqual({ name: 'run 1 PERF-ROWCOUNT', shouldbe: true, value: rules.hasOwnProperty('PERF-ROWCOUNT') });
     return true;
-})(outputs, steps, params, stepResult, assertEqual);
-`,
+})(outputs, steps, params, stepResult, assertEqual);`,
         })
 
         // Fixture v2: getRowCount replaced by GlideAggregate COUNT, loop unchanged.
@@ -238,17 +194,15 @@ Test(
             table: 'sys_script_include',
             recordId: si.record_id,
             fieldValues: {
-                script: FIXTURE_V2,
+                script: 'var CGHPBaseFixture ',
             },
             enforceSecurity: false,
-            assert: 'record_successfully_updated',
         })
 
         // Run 2 on fixture v2 with run 1 as baseline
         atf.server.runServerSideScript({
             $id: Now.ID['cghp_bl_run2'],
-            script: `
-(function(outputs, steps, params, stepResult, assertEqual) {
+            script: `(function(outputs, steps, params, stepResult, assertEqual) {
     var APP = '3ea29ff83b341b908d00512a85e45a8c';
     var got = {};
     function out(m) { stepResult.setOutputMessage((m ? 'FAILED: ' + m + ' | ' : '') + JSON.stringify(got)); }
@@ -358,8 +312,7 @@ Test(
     assertEqual({ name: 'PERF-QUERY-IN-LOOP changed or unchanged', shouldbe: true, value: got.qil_diff === 'changed' || got.qil_diff === 'unchanged' });
     assertEqual({ name: 'reuse_offer interaction traced', shouldbe: true, value: got.reuse_offers >= 1 });
     return true;
-})(outputs, steps, params, stepResult, assertEqual);
-`,
+})(outputs, steps, params, stepResult, assertEqual);`,
         })
     }
 )

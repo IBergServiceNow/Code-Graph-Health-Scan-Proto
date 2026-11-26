@@ -29,24 +29,8 @@ Test(
                 active: true,
                 client_callable: false,
                 sys_scope: '3ea29ff83b341b908d00512a85e45a8c',
-                script: `var CGHPDecFixture = Class.create();
-CGHPDecFixture.prototype = {
-  initialize: function() {},
-  scan: function() {
-    var a = new GlideRecord('x_snc_code_graph_h_app_team');
-    a.addQuery('active', true);
-    a.setLimit(10);
-    a.query();
-    while (a.next()) {
-      var r = new GlideRecord('x_snc_code_graph_h_rule');
-      r.get(a.getValue('team'));
-    }
-    return true;
-  },
-  type: 'CGHPDecFixture'
-};`,
+                script: 'var CGHPDecFixture ',
             },
-            assert: 'record_successfully_inserted',
         })
 
         const team = atf.server.recordInsert({
@@ -56,7 +40,6 @@ CGHPDecFixture.prototype = {
                 name: 'CGHP Decision Test Team',
                 description: 'CGHP decision test team fixture',
             },
-            assert: 'record_successfully_inserted',
         })
 
         // ---------- test users + team memberships (as ATF runner / admin, before impersonation) ----------
@@ -68,6 +51,7 @@ CGHPDecFixture.prototype = {
             lastName: 'Decision Analyst',
             roles: [analystRole, SCRIPT_INCLUDE_ADMIN_ROLE],
             impersonate: false,
+            fieldValues: {},
         })
 
         atf.server.recordInsert({
@@ -77,7 +61,6 @@ CGHPDecFixture.prototype = {
                 user: analyst.user,
                 group: team.record_id,
             },
-            assert: 'record_successfully_inserted',
         })
 
         const lead = atf.server.createUser({
@@ -86,6 +69,7 @@ CGHPDecFixture.prototype = {
             lastName: 'Decision Lead',
             roles: [leadRole, SCRIPT_INCLUDE_ADMIN_ROLE],
             impersonate: false,
+            fieldValues: {},
         })
 
         atf.server.recordInsert({
@@ -95,7 +79,6 @@ CGHPDecFixture.prototype = {
                 user: lead.user,
                 group: team.record_id,
             },
-            assert: 'record_successfully_inserted',
         })
 
         // ---------- analyst (team member, not lead) ----------
@@ -106,8 +89,7 @@ CGHPDecFixture.prototype = {
 
         atf.server.runServerSideScript({
             $id: Now.ID['cghp_dec_analyst_run'],
-            script: `
-(function(outputs, steps, params, stepResult, assertEqual) {
+            script: `(function(outputs, steps, params, stepResult, assertEqual) {
     /* Leftover guard: a fixture left behind by an earlier run (ATF rollback failure) would be resolved by name */
     var LEFTOVER = [['sys_script_include', 'CGHPDecFixture'], ['sys_user_group', 'CGHP Decision Test Team']];
     for (var lfi = 0; lfi < LEFTOVER.length; lfi++) {
@@ -200,8 +182,7 @@ CGHPDecFixture.prototype = {
     assertEqual({ name: 'refusal names the lead rule', shouldbe: true, value: String(got.decide_msg).indexOf('lead') !== -1 });
     assertEqual({ name: 'no decision stored by the analyst', shouldbe: 0, value: got.decisions_after });
     return true;
-})(outputs, steps, params, stepResult, assertEqual);
-`,
+})(outputs, steps, params, stepResult, assertEqual);`,
         })
 
         // ---------- lead of the team ----------
@@ -212,8 +193,7 @@ CGHPDecFixture.prototype = {
 
         atf.server.runServerSideScript({
             $id: Now.ID['cghp_dec_lead_checks'],
-            script: `
-(function(outputs, steps, params, stepResult, assertEqual) {
+            script: `(function(outputs, steps, params, stepResult, assertEqual) {
     var APP = '3ea29ff83b341b908d00512a85e45a8c';
     var got = {};
     function out(m) { stepResult.setOutputMessage((m ? 'FAILED: ' + m + ' | ' : '') + JSON.stringify(got)); }
@@ -342,8 +322,7 @@ CGHPDecFixture.prototype = {
     assertEqual({ name: 'top finding decision ignored', shouldbe: 'ignored', value: got.top_decision });
     assertEqual({ name: 'ignored finding after non-ignored findings', shouldbe: true, value: qilIdx >= 0 && qilIdx > lastOther });
     return true;
-})(outputs, steps, params, stepResult, assertEqual);
-`,
+})(outputs, steps, params, stepResult, assertEqual);`,
         })
     }
 )

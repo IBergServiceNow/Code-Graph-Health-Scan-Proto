@@ -3,6 +3,8 @@ import { Layout } from '../model/layout';
 import { Selection } from '../types';
 import { NodeShape } from './NodeShape';
 import { EdgeLayer } from './EdgeLayer';
+import { typeInfo } from '../model/artefactTypes';
+import { truncate } from '../model/constants';
 
 export interface ZoomCommand { type: 'in' | 'out' | 'fit'; n: number; }
 
@@ -91,12 +93,22 @@ export function Canvas({ layout, command, selectedId, showRuntime, showBrs, hotV
         <rect className="dg-bg" data-bg="true" x={0} y={0} width="100%" height="100%" />
         <g transform={`translate(${t.x},${t.y}) scale(${t.k})`}>
           <g aria-hidden="true">
-            {layout.groups.map(g => (
-              <g key={g.id}>
-                <rect className="dg-group" x={g.x} y={g.y} width={g.w} height={g.h} rx={6} />
-                <text className="dg-group-label" x={g.x + 8} y={g.y + 14}>{g.label}</text>
-              </g>
-            ))}
+            {layout.groups.map(g => {
+              const t = typeInfo(g.artType) || typeInfo('other');
+              const head = t ? `${t.label} \u00B7 ${g.label}` : g.label;
+              return (
+                <g key={g.id} className={t ? t.cls : ''}>
+                  <rect className="dg-group" x={g.x} y={g.y} width={g.w} height={g.h} rx={6} />
+                  {t ? (
+                    <g>
+                      <rect className="dg-chip-svg" x={g.x + 5} y={g.y + 4} width={22} height={13} rx={3} />
+                      <text className="dg-chip-svg-text" x={g.x + 16} y={g.y + 13.5} textAnchor="middle">{t.short}</text>
+                    </g>
+                  ) : null}
+                  <text className="dg-group-label" x={g.x + 32} y={g.y + 14}>{truncate(head, Math.max(6, Math.floor((g.w - 38) / 6)))}</text>
+                </g>
+              );
+            })}
           </g>
           <EdgeLayer edges={layout.edges} selectedId={selectedId} hotView={hotView} dimIds={dimIds} onOpen={onOpen} />
           {layout.nodes.map(ln => (

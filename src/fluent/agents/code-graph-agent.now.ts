@@ -71,19 +71,22 @@ Presentation: plain English, short bullets, normal text size. Show announcements
     tools: [
         {
             name: 'Get My Requests',
-            description: "Get My Requests lists the current user's open analysis requests (draft, running, awaiting user) with number, artefact and status, so the user can resume.",
+            description:
+                "Get My Requests lists the current user's open analysis requests (draft, running, awaiting user) with number, artefact and status, so the user can resume.",
             type: 'script',
             recordType: 'custom',
             executionMode: 'autopilot',
             outputTransformationStrategy: 'none',
             preMessage: 'Checking your open analysis requests...',
             postMessage: 'Open requests retrieved.',
-            inputs: [],
+            inputs: undefined,
             script: `(function(inputs) { return ${T}.getMyRequests(); })(inputs);`,
+            maxAutoExecutions: 10,
         },
         {
             name: 'List Applications',
-            description: 'List Applications returns 20 applications per page that contain analysable scripts, applications the user analysed recently first, matching an optional search keyword, with counts of supported artefacts per type and has_more when further pages exist.',
+            description:
+                'List Applications returns 20 applications per page that contain analysable scripts, applications the user analysed recently first, matching an optional search keyword, with counts of supported artefacts per type and has_more when further pages exist.',
             type: 'script',
             recordType: 'custom',
             executionMode: 'autopilot',
@@ -91,14 +94,20 @@ Presentation: plain English, short bullets, normal text size. Show announcements
             preMessage: 'Searching applications...',
             postMessage: 'Applications retrieved.',
             inputs: [
-                { name: 'search', description: 'Optional 1-2 keywords to filter application name or scope', mandatory: false },
+                {
+                    name: 'search',
+                    description: 'Optional 1-2 keywords to filter application name or scope',
+                    mandatory: false,
+                },
                 { name: 'page', description: 'Page number starting at 1', mandatory: false },
             ],
             script: `(function(inputs) { return ${T}.listApplications(inputs.search || '', inputs.page || '1'); })(inputs);`,
+            maxAutoExecutions: 10,
         },
         {
             name: 'List Artefacts',
-            description: 'List Artefacts returns 20 artefacts per page of one type (business_rule, script_include, ui_action, script_action, client_script) in the chosen application, filtered by optional keyword.',
+            description:
+                'List Artefacts returns 20 artefacts per page of one type (business_rule, script_include, ui_action, script_action, client_script) in the chosen application, filtered by optional keyword.',
             type: 'script',
             recordType: 'custom',
             executionMode: 'autopilot',
@@ -106,16 +115,27 @@ Presentation: plain English, short bullets, normal text size. Show announcements
             preMessage: 'Listing artefacts...',
             postMessage: 'Artefacts retrieved.',
             inputs: [
-                { name: 'app_sys_id', description: 'sys_id of the chosen application (from List Applications)', mandatory: true },
-                { name: 'type', description: 'Artefact type: business_rule, script_include, ui_action, script_action or client_script', mandatory: true },
+                {
+                    name: 'app_sys_id',
+                    description: 'sys_id of the chosen application (from List Applications)',
+                    mandatory: true,
+                },
+                {
+                    name: 'type',
+                    description:
+                        'Artefact type: business_rule, script_include, ui_action, script_action or client_script',
+                    mandatory: true,
+                },
                 { name: 'search', description: 'Optional 1-2 keywords to filter by name', mandatory: false },
                 { name: 'page', description: 'Page number starting at 1', mandatory: false },
             ],
             script: `(function(inputs) { return ${T}.listArtefacts(inputs.app_sys_id, inputs.type, inputs.search || '', inputs.page || '1'); })(inputs);`,
+            maxAutoExecutions: 10,
         },
         {
             name: 'Start Analysis Request',
-            description: 'Start Analysis Request creates a draft analysis request for exactly one artefact of the chosen application and returns its number plus earlier analyses of the same artefact.',
+            description:
+                'Start Analysis Request creates a draft analysis request for exactly one artefact of the chosen application and returns its number plus earlier analyses of the same artefact.',
             type: 'script',
             recordType: 'custom',
             executionMode: 'copilot',
@@ -125,14 +145,20 @@ Presentation: plain English, short bullets, normal text size. Show announcements
             inputs: [
                 { name: 'app_sys_id', description: 'sys_id of the chosen application', mandatory: true },
                 { name: 'type', description: 'Artefact type of the chosen artefact', mandatory: true },
-                { name: 'artefact_sys_id', description: 'sys_id of the ONE chosen artefact (from List Artefacts)', mandatory: true },
+                {
+                    name: 'artefact_sys_id',
+                    description: 'sys_id of the ONE chosen artefact (from List Artefacts)',
+                    mandatory: true,
+                },
                 { name: 'short_description', description: 'Optional short description', mandatory: false },
             ],
             script: `(function(inputs) { return ${T}.startRequest(inputs.app_sys_id, inputs.type, inputs.artefact_sys_id, inputs.short_description || ''); })(inputs);`,
+            maxAutoExecutions: 10,
         },
         {
             name: 'List Entry Points',
-            description: 'List Entry Points returns the scripted fields with content of the request artefact and, for Script Includes, its named functions with line numbers, already selected entry points and the caps.',
+            description:
+                'List Entry Points returns the scripted fields with content of the request artefact and, for Script Includes, its named functions with line numbers, already selected entry points and the caps.',
             type: 'script',
             recordType: 'custom',
             executionMode: 'autopilot',
@@ -141,10 +167,12 @@ Presentation: plain English, short bullets, normal text size. Show announcements
             postMessage: 'Entry point options retrieved.',
             inputs: [{ name: 'request_sys_id', description: 'sys_id of the analysis request', mandatory: true }],
             script: `(function(inputs) { return ${T}.listEntryPoints(inputs.request_sys_id); })(inputs);`,
+            maxAutoExecutions: 10,
         },
         {
             name: 'Add Entry Point',
-            description: 'Add Entry Point adds ONE explicit entry point (a scripted field, plus one named function for Script Includes) to a draft request; the rulebook refuses invalid picks.',
+            description:
+                'Add Entry Point adds ONE explicit entry point (a scripted field, plus one named function for Script Includes) to a draft request; the rulebook refuses invalid picks.',
             type: 'script',
             recordType: 'custom',
             executionMode: 'copilot',
@@ -153,10 +181,19 @@ Presentation: plain English, short bullets, normal text size. Show announcements
             postMessage: 'Entry point processed.',
             inputs: [
                 { name: 'request_sys_id', description: 'sys_id of the analysis request', mandatory: true },
-                { name: 'field_name', description: 'Scripted field chosen by the user, e.g. script or condition', mandatory: true },
-                { name: 'function_name', description: 'ONE named function chosen by the user (required for Script Includes)', mandatory: false },
+                {
+                    name: 'field_name',
+                    description: 'Scripted field chosen by the user, e.g. script or condition',
+                    mandatory: true,
+                },
+                {
+                    name: 'function_name',
+                    description: 'ONE named function chosen by the user (required for Script Includes)',
+                    mandatory: false,
+                },
             ],
             script: `(function(inputs) { return ${T}.setEntryPoint(inputs.request_sys_id, inputs.field_name, inputs.function_name || ''); })(inputs);`,
+            maxAutoExecutions: 10,
         },
         {
             name: 'Remove Entry Point',
@@ -169,13 +206,19 @@ Presentation: plain English, short bullets, normal text size. Show announcements
             postMessage: 'Entry point removed.',
             inputs: [
                 { name: 'request_sys_id', description: 'sys_id of the analysis request', mandatory: true },
-                { name: 'entry_point_sys_id', description: 'sys_id of the entry point to remove (from List Entry Points)', mandatory: true },
+                {
+                    name: 'entry_point_sys_id',
+                    description: 'sys_id of the entry point to remove (from List Entry Points)',
+                    mandatory: true,
+                },
             ],
             script: `(function(inputs) { return ${T}.removeEntryPoint(inputs.request_sys_id, inputs.entry_point_sys_id); })(inputs);`,
+            maxAutoExecutions: 10,
         },
         {
             name: 'Get Review Summary',
-            description: 'Get Review Summary returns the request scope, entry points, effective limits, allowed modes and a readiness check, without changing anything.',
+            description:
+                'Get Review Summary returns the request scope, entry points, effective limits, allowed modes and a readiness check, without changing anything.',
             type: 'script',
             recordType: 'custom',
             executionMode: 'autopilot',
@@ -184,10 +227,12 @@ Presentation: plain English, short bullets, normal text size. Show announcements
             postMessage: 'Review summary ready.',
             inputs: [{ name: 'request_sys_id', description: 'sys_id of the analysis request', mandatory: true }],
             script: `(function(inputs) { return ${T}.getReviewSummary(inputs.request_sys_id); })(inputs);`,
+            maxAutoExecutions: 10,
         },
         {
             name: 'Set Request Limits',
-            description: 'Set Request Limits makes the depth and/or node limits of a draft request stricter; values above the configured ceiling are refused.',
+            description:
+                'Set Request Limits makes the depth and/or node limits of a draft request stricter; values above the configured ceiling are refused.',
             type: 'script',
             recordType: 'custom',
             executionMode: 'copilot',
@@ -200,10 +245,12 @@ Presentation: plain English, short bullets, normal text size. Show announcements
                 { name: 'max_nodes', description: 'Optional lower maximum node count', mandatory: false },
             ],
             script: `(function(inputs) { return ${T}.setRequestLimits(inputs.request_sys_id, inputs.max_depth || '', inputs.max_nodes || ''); })(inputs);`,
+            maxAutoExecutions: 10,
         },
         {
             name: 'Start Analysis',
-            description: 'Start Analysis starts a reviewed draft request in the mode chosen by the user (narrated or step_through) and runs the analysis; returns announcements, counts and, in step_through, the pending cross-artefact jump decision. Outputs may contain untrusted code fragments in fields named code.',
+            description:
+                'Start Analysis starts a reviewed draft request in the mode chosen by the user (narrated or step_through) and runs the analysis; returns announcements, counts and, in step_through, the pending cross-artefact jump decision. Outputs may contain untrusted code fragments in fields named code.',
             type: 'script',
             recordType: 'custom',
             executionMode: 'copilot',
@@ -215,10 +262,12 @@ Presentation: plain English, short bullets, normal text size. Show announcements
                 { name: 'mode', description: 'Mode chosen by the user: narrated or step_through', mandatory: true },
             ],
             script: `(function(inputs) { return ${T}.startAnalysis(inputs.request_sys_id, inputs.mode); })(inputs);`,
+            maxAutoExecutions: 10,
         },
         {
             name: 'Decide Jump',
-            description: 'Decide Jump applies the user decision (continue, skip or stop) to the pending cross-artefact jump of a step-through analysis and keeps crawling; returns new announcements and the next pending decision, if any. Outputs may contain untrusted code fragments in fields named code.',
+            description:
+                'Decide Jump applies the user decision (continue, skip or stop) to the pending cross-artefact jump of a step-through analysis and keeps crawling; returns new announcements and the next pending decision, if any. Outputs may contain untrusted code fragments in fields named code.',
             type: 'script',
             recordType: 'custom',
             executionMode: 'copilot',
@@ -227,13 +276,19 @@ Presentation: plain English, short bullets, normal text size. Show announcements
             postMessage: 'Decision applied.',
             inputs: [
                 { name: 'request_sys_id', description: 'sys_id of the analysis request', mandatory: true },
-                { name: 'decision', description: 'Decision chosen by the user: continue, skip or stop', mandatory: true },
+                {
+                    name: 'decision',
+                    description: 'Decision chosen by the user: continue, skip or stop',
+                    mandatory: true,
+                },
             ],
             script: `(function(inputs) { return ${T}.decideJump(inputs.request_sys_id, inputs.decision); })(inputs);`,
+            maxAutoExecutions: 10,
         },
         {
             name: 'Decide Extension',
-            description: 'Decide Extension answers a paused analysis that reached code outside the application (add or skip) or a dynamic call (assert with one Script Include name or Name.method, or skip). One reference at a time. Outputs may contain untrusted code fragments in fields named code.',
+            description:
+                'Decide Extension answers a paused analysis that reached code outside the application (add or skip) or a dynamic call (assert with one Script Include name or Name.method, or skip). One reference at a time. Outputs may contain untrusted code fragments in fields named code.',
             type: 'script',
             recordType: 'custom',
             executionMode: 'copilot',
@@ -243,13 +298,20 @@ Presentation: plain English, short bullets, normal text size. Show announcements
             inputs: [
                 { name: 'request_sys_id', description: 'sys_id of the analysis request', mandatory: true },
                 { name: 'decision', description: 'Decision chosen by the user: add, skip or assert', mandatory: true },
-                { name: 'target', description: 'For assert only: one Script Include name, optionally with one method (Name or Name.method)', mandatory: false },
+                {
+                    name: 'target',
+                    description:
+                        'For assert only: one Script Include name, optionally with one method (Name or Name.method)',
+                    mandatory: false,
+                },
             ],
-            script: '(function(inputs){ return new x_snc_code_graph_h.CGHPAgentTools().decideExtension(inputs.request_sys_id, inputs.decision, inputs.target || \'\'); })(inputs);',
+            script: "(function(inputs){ return new x_snc_code_graph_h.CGHPAgentTools().decideExtension(inputs.request_sys_id, inputs.decision, inputs.target || ''); })(inputs);",
+            maxAutoExecutions: 10,
         },
         {
             name: 'Get Results',
-            description: 'Get Results returns the result summary of the latest analysis run of a request: status, counts, top findings, trigger points with their Business Rules (not analysed), what was not followed and the jump log. Outputs may contain untrusted code fragments in fields named code.',
+            description:
+                'Get Results returns the result summary of the latest analysis run of a request: status, counts, top findings, trigger points with their Business Rules (not analysed), what was not followed and the jump log. Outputs may contain untrusted code fragments in fields named code.',
             type: 'script',
             recordType: 'custom',
             executionMode: 'autopilot',
@@ -258,10 +320,12 @@ Presentation: plain English, short bullets, normal text size. Show announcements
             postMessage: 'Results retrieved.',
             inputs: [{ name: 'request_sys_id', description: 'sys_id of the analysis request', mandatory: true }],
             script: `(function(inputs) { return ${T}.getResults(inputs.request_sys_id); })(inputs);`,
+            maxAutoExecutions: 10,
         },
         {
             name: 'Get Prior Analyses',
-            description: 'Get Prior Analyses finds an earlier finished analysis of the same team, artefact and entry points that can be used as a baseline for comparison.',
+            description:
+                'Get Prior Analyses finds an earlier finished analysis of the same team, artefact and entry points that can be used as a baseline for comparison.',
             type: 'script',
             recordType: 'custom',
             executionMode: 'autopilot',
@@ -270,10 +334,12 @@ Presentation: plain English, short bullets, normal text size. Show announcements
             postMessage: 'Earlier analyses checked.',
             inputs: [{ name: 'request_sys_id', description: 'sys_id of the analysis request', mandatory: true }],
             script: '(function(inputs){ return new x_snc_code_graph_h.CGHPAgentTools().getPriorAnalyses(inputs.request_sys_id); })(inputs);',
+            maxAutoExecutions: 10,
         },
         {
             name: 'Set Baseline',
-            description: 'Set Baseline uses the chosen earlier run as baseline before the analysis starts, or clears it to start fresh.',
+            description:
+                'Set Baseline uses the chosen earlier run as baseline before the analysis starts, or clears it to start fresh.',
             type: 'script',
             recordType: 'custom',
             executionMode: 'copilot',
@@ -282,13 +348,19 @@ Presentation: plain English, short bullets, normal text size. Show announcements
             postMessage: 'Baseline choice processed.',
             inputs: [
                 { name: 'request_sys_id', description: 'sys_id of the analysis request', mandatory: true },
-                { name: 'run_sys_id', description: 'Optional run_sys_id from Get Prior Analyses; empty means start fresh', mandatory: false },
+                {
+                    name: 'run_sys_id',
+                    description: 'Optional run_sys_id from Get Prior Analyses; empty means start fresh',
+                    mandatory: false,
+                },
             ],
-            script: '(function(inputs){ return new x_snc_code_graph_h.CGHPAgentTools().setBaseline(inputs.request_sys_id, inputs.run_sys_id || \'\'); })(inputs);',
+            script: "(function(inputs){ return new x_snc_code_graph_h.CGHPAgentTools().setBaseline(inputs.request_sys_id, inputs.run_sys_id || ''); })(inputs);",
+            maxAutoExecutions: 10,
         },
         {
             name: 'Decide Finding',
-            description: 'Decide Finding records a team decision on ONE finding: accepted, ignored (reason required) or fixed. Only leads of the owning team can decide.',
+            description:
+                'Decide Finding records a team decision on ONE finding: accepted, ignored (reason required) or fixed. Only leads of the owning team can decide.',
             type: 'script',
             recordType: 'custom',
             executionMode: 'copilot',
@@ -297,11 +369,16 @@ Presentation: plain English, short bullets, normal text size. Show announcements
             postMessage: 'Team decision processed.',
             inputs: [
                 { name: 'request_sys_id', description: 'sys_id of the analysis request', mandatory: true },
-                { name: 'finding_sys_id', description: 'finding_sys_id of ONE finding from Get Results', mandatory: true },
+                {
+                    name: 'finding_sys_id',
+                    description: 'finding_sys_id of ONE finding from Get Results',
+                    mandatory: true,
+                },
                 { name: 'decision', description: 'accepted, ignored or fixed', mandatory: true },
                 { name: 'reason', description: 'Optional reason; mandatory for ignored', mandatory: false },
             ],
-            script: '(function(inputs){ return new x_snc_code_graph_h.CGHPAgentTools().decideFinding(inputs.request_sys_id, inputs.finding_sys_id, inputs.decision, inputs.reason || \'\'); })(inputs);',
+            script: "(function(inputs){ return new x_snc_code_graph_h.CGHPAgentTools().decideFinding(inputs.request_sys_id, inputs.finding_sys_id, inputs.decision, inputs.reason || ''); })(inputs);",
+            maxAutoExecutions: 10,
         },
         {
             name: 'Correlate Logs',
@@ -315,13 +392,19 @@ Presentation: plain English, short bullets, normal text size. Show announcements
             postMessage: 'Log check processed.',
             inputs: [
                 { name: 'request_sys_id', description: 'sys_id of the analysis request', mandatory: true },
-                { name: 'window_days', description: 'Number of days (1 to the configured maximum) or skip', mandatory: true },
+                {
+                    name: 'window_days',
+                    description: 'Number of days (1 to the configured maximum) or skip',
+                    mandatory: true,
+                },
             ],
             script: '(function(inputs){ return new x_snc_code_graph_h.CGHPAgentTools().correlateLogs(inputs.request_sys_id, inputs.window_days); })(inputs);',
+            maxAutoExecutions: 10,
         },
         {
             name: 'Get Report',
-            description: 'Get Report returns the latest frozen report of the request (version, date, attachments, report link and diagram link); it never returns the report body.',
+            description:
+                'Get Report returns the latest frozen report of the request (version, date, attachments, report link and diagram link); it never returns the report body.',
             type: 'script',
             recordType: 'custom',
             executionMode: 'autopilot',
@@ -330,10 +413,12 @@ Presentation: plain English, short bullets, normal text size. Show announcements
             postMessage: 'Report details retrieved.',
             inputs: [{ name: 'request_sys_id', description: 'sys_id of the analysis request', mandatory: true }],
             script: '(function(inputs){ return new x_snc_code_graph_h.CGHPAgentTools().getReport(inputs.request_sys_id); })(inputs);',
+            maxAutoExecutions: 10,
         },
         {
             name: 'Export Report',
-            description: 'Export Report attaches the latest report of the request as Markdown or PDF and returns the file name and link. Use format markdown or pdf.',
+            description:
+                'Export Report attaches the latest report of the request as Markdown or PDF and returns the file name and link. Use format markdown or pdf.',
             type: 'script',
             recordType: 'custom',
             executionMode: 'copilot',
@@ -345,6 +430,7 @@ Presentation: plain English, short bullets, normal text size. Show announcements
                 { name: 'format', description: 'Export format chosen by the user: markdown or pdf', mandatory: true },
             ],
             script: '(function(inputs){ return new x_snc_code_graph_h.CGHPAgentTools().exportReport(inputs.request_sys_id, inputs.format); })(inputs);',
+            maxAutoExecutions: 10,
         },
         {
             name: 'Cancel Request',
@@ -360,8 +446,10 @@ Presentation: plain English, short bullets, normal text size. Show announcements
                 { name: 'reason', description: 'Short reason for cancelling', mandatory: true },
             ],
             script: `(function(inputs) { return ${T}.cancelRequest(inputs.request_sys_id, inputs.reason); })(inputs);`,
+            maxAutoExecutions: 10,
         },
     ],
 
     triggerConfig: [],
+    runAsUser: '',
 })

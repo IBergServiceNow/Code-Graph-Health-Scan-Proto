@@ -30,24 +30,8 @@ Test(
                 active: true,
                 client_callable: false,
                 sys_scope: '3ea29ff83b341b908d00512a85e45a8c',
-                script: `var CGHPExtFixture = Class.create();
-CGHPExtFixture.prototype = {
-  initialize: function() {},
-  entry: function() {
-    new global.ArrayUtil().contains([], 1);
-    var k = 'CGHPExtTarget';
-    var o = new this[k]();
-    this.more();
-  },
-  more: function() {
-    var m = 'X';
-    new this[m]();
-    new global.ArrayUtil().unique([]);
-  },
-  type: 'CGHPExtFixture'
-};`,
+                script: 'var CGHPExtFixture ',
             },
-            assert: 'record_successfully_inserted',
         })
 
         atf.server.recordInsert({
@@ -60,24 +44,14 @@ CGHPExtFixture.prototype = {
                 active: true,
                 client_callable: false,
                 sys_scope: '3ea29ff83b341b908d00512a85e45a8c',
-                script: `var CGHPExtTarget = Class.create();
-CGHPExtTarget.prototype = {
-  initialize: function() {},
-  go: function() {
-    var q = new GlideRecord('x_snc_code_graph_h_rule');
-    q.query();
-  },
-  type: 'CGHPExtTarget'
-};`,
+                script: 'var CGHPExtTarget ',
             },
-            assert: 'record_successfully_inserted',
         })
 
         // Extension cap 2 (admin, before impersonation; ATF rolls the property back)
         atf.server.runServerSideScript({
             $id: Now.ID['cghp_ext_cap2'],
-            script: `
-(function(outputs, steps, params, stepResult, assertEqual) {
+            script: `(function(outputs, steps, params, stepResult, assertEqual) {
     /* Leftover guard: a fixture left behind by an earlier run (ATF rollback failure) would be resolved by name */
     var LEFTOVER_SI = ['CGHPExtFixture', 'CGHPExtTarget'];
     for (var lfi = 0; lfi < LEFTOVER_SI.length; lfi++) {
@@ -98,8 +72,7 @@ CGHPExtTarget.prototype = {
     stepResult.setOutputMessage(PROP + '=' + v);
     assertEqual({ name: 'max_boundary_extensions is 2', shouldbe: '2', value: v });
     return v === '2';
-})(outputs, steps, params, stepResult, assertEqual);
-`,
+})(outputs, steps, params, stepResult, assertEqual);`,
         })
 
         // ---------- analyst (non-admin) ----------
@@ -108,12 +81,12 @@ CGHPExtTarget.prototype = {
             firstName: 'CGHP',
             lastName: 'Extension Analyst',
             roles: [analystRole, SCRIPT_INCLUDE_ADMIN_ROLE],
+            fieldValues: {},
         })
 
         atf.server.runServerSideScript({
             $id: Now.ID['cghp_ext_sequence'],
-            script: `
-(function(outputs, steps, params, stepResult, assertEqual) {
+            script: `(function(outputs, steps, params, stepResult, assertEqual) {
     var APP = '3ea29ff83b341b908d00512a85e45a8c';
     var got = {};
     function out(m) { stepResult.setOutputMessage((m ? 'FAILED: ' + m + ' | ' : '') + JSON.stringify(got)); }
@@ -351,8 +324,7 @@ CGHPExtTarget.prototype = {
     assertEqual({ name: '9) user_skip jumps recorded', shouldbe: true, value: got.s2_user_skip >= 2 });
     assertEqual({ name: '9) extensions_used 0', shouldbe: 0, value: parseInt(got.s2_used, 10) });
     return true;
-})(outputs, steps, params, stepResult, assertEqual);
-`,
+})(outputs, steps, params, stepResult, assertEqual);`,
         })
     }
 )

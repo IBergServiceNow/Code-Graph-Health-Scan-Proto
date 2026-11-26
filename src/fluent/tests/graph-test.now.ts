@@ -26,37 +26,14 @@ Test(
                 active: true,
                 client_callable: false,
                 sys_scope: '3ea29ff83b341b908d00512a85e45a8c',
-                script: `var CGHPGraphFixture = Class.create();
-CGHPGraphFixture.prototype = {
-  initialize: function() {},
-  top: function() {
-    this.loopy();
-    this.calm();
-  },
-  loopy: function() {
-    var g = new GlideRecord('x_snc_code_graph_h_app_team');
-    g.addQuery('active', true);
-    g.setLimit(10);
-    g.query();
-    while (g.next()) {
-      var r = new GlideRecord('x_snc_code_graph_h_rule');
-      r.get(g.getValue('team'));
-    }
-  },
-  calm: function() {
-    return 1;
-  },
-  type: 'CGHPGraphFixture'
-};`,
+                script: 'var CGHPGraphFixture ',
             },
-            assert: 'record_successfully_inserted',
         })
 
         // Foreign-team request with a completed run (admin, plain GlideRecord on app tables)
         atf.server.runServerSideScript({
             $id: Now.ID['cghp_gr_foreign_setup'],
-            script: `
-(function(outputs, steps, params, stepResult, assertEqual) {
+            script: `(function(outputs, steps, params, stepResult, assertEqual) {
     /* Leftover guard: a fixture left behind by an earlier run (ATF rollback failure) would be resolved by name */
     var LEFTOVER_SI = ['CGHPGraphFixture'];
     for (var lfi = 0; lfi < LEFTOVER_SI.length; lfi++) {
@@ -95,8 +72,7 @@ CGHPGraphFixture.prototype = {
     outputs.record_id = reqId;
     stepResult.setOutputMessage(JSON.stringify({ foreign_request: reqId, number: r2.getValue('number'), foreign_run: runId }));
     return true;
-})(outputs, steps, params, stepResult, assertEqual);
-`,
+})(outputs, steps, params, stepResult, assertEqual);`,
         })
 
         // ---------- analyst (non-admin) ----------
@@ -105,12 +81,12 @@ CGHPGraphFixture.prototype = {
             firstName: 'CGHP',
             lastName: 'Graph Analyst',
             roles: [analystRole, SCRIPT_INCLUDE_ADMIN_ROLE],
+            fieldValues: {},
         })
 
         atf.server.runServerSideScript({
             $id: Now.ID['cghp_gr_analyst_checks'],
-            script: `
-(function(outputs, steps, params, stepResult, assertEqual) {
+            script: `(function(outputs, steps, params, stepResult, assertEqual) {
     var APP = '3ea29ff83b341b908d00512a85e45a8c';
     var got = {};
     function out(m) { stepResult.setOutputMessage((m ? 'FAILED: ' + m + ' | ' : '') + JSON.stringify(got)); }
@@ -273,8 +249,7 @@ CGHPGraphFixture.prototype = {
     assertEqual({ name: 'i) foreign request message', shouldbe: 'Request not found.', value: got.foreign_msg });
     assertEqual({ name: 'i) foreign run refused', shouldbe: false, value: got.foreign_run_ok });
     return true;
-})(outputs, steps, params, stepResult, assertEqual);
-`,
+})(outputs, steps, params, stepResult, assertEqual);`,
         })
 
         // ---------- viewer outside the team ----------
@@ -283,12 +258,12 @@ CGHPGraphFixture.prototype = {
             firstName: 'CGHP',
             lastName: 'Graph Viewer',
             roles: [viewerRole],
+            fieldValues: {},
         })
 
         atf.server.runServerSideScript({
             $id: Now.ID['cghp_gr_viewer_checks'],
-            script: `
-(function(outputs, steps, params, stepResult, assertEqual) {
+            script: `(function(outputs, steps, params, stepResult, assertEqual) {
     var got = {};
     if (gs.hasRole('x_snc_code_graph_h.analyst')) { stepResult.setOutputMessage('viewer unexpectedly has analyst role'); return false; }
     /* own request of the analyst step, passed via that step's output (sys_atf_step of the analyst checks) */
@@ -302,8 +277,7 @@ CGHPGraphFixture.prototype = {
     assertEqual({ name: 'viewer outside team refused', shouldbe: false, value: got.ok });
     assertEqual({ name: 'viewer refusal message', shouldbe: 'Request not found.', value: got.msg });
     return true;
-})(outputs, steps, params, stepResult, assertEqual);
-`,
+})(outputs, steps, params, stepResult, assertEqual);`,
         })
     }
 )

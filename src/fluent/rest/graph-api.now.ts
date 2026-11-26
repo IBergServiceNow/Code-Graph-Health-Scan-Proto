@@ -11,6 +11,7 @@ export const graphApiAcl = Acl({
     roles: [viewerRole],
     securityAttribute: 'user_is_authenticated',
     description: 'Code Graph Health Scan graph API: requires the x_snc_code_graph_h.viewer role.',
+    localOrExisting: 'Existing',
 })
 
 /** GET /api/x_snc_code_graph_h/graph/request/{request_sys_id}?run=<run sys_id> */
@@ -18,8 +19,7 @@ export const graphApi = RestApi({
     $id: Now.ID['graph_api'],
     name: 'Code Graph Health Scan Proto 1 Graph',
     serviceId: 'graph',
-    shortDescription:
-        'Read-only graph data for the Code Graph Health Scan interactive diagram viewer. Runs as the calling user.',
+    shortDescription: 'Read-only graph data for the Code Graph Health Scan interactive diagram viewer.',
     consumes: 'application/json',
     produces: 'application/json',
     enforceAcl: [graphApiAcl],
@@ -29,8 +29,7 @@ export const graphApi = RestApi({
             name: 'Get request graph',
             method: 'GET',
             path: '/request/{request_sys_id}',
-            shortDescription:
-                'Graph (nodes, edges, trigger points, findings, hot path) of the latest or given analysis run of a visible request.',
+            shortDescription: 'Graph (nodes, edges, trigger points, findings, hot path) of the latest or given',
             script: Now.include('../../server/rest/graph-get.js'),
             authentication: true,
             authorization: true,
@@ -44,6 +43,7 @@ export const graphApi = RestApi({
                     shortDescription: 'Optional analysis run sys_id; defaults to the request latest run.',
                 },
             ],
+            consumes: 'application/json',
         },
     ],
 })

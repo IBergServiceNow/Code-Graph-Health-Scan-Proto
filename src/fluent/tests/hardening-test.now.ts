@@ -13,8 +13,7 @@ Test(
     (atf) => {
         atf.server.runServerSideScript({
             $id: Now.ID['cghp_hardening_run'],
-            script: `
-(function(outputs, steps, params, stepResult, assertEqual) {
+            script: `(function(outputs, steps, params, stepResult, assertEqual) {
     var APP = '3ea29ff83b341b908d00512a85e45a8c';
     var SI = '090f49bb85f644339f07f5c716e98bb2';
     var sum = {};
@@ -180,8 +179,7 @@ Test(
     outputs.table = 'x_snc_code_graph_h_run';
     outputs.record_id = runId;
     return true;
-})(outputs, steps, params, stepResult, assertEqual);
-`,
+})(outputs, steps, params, stepResult, assertEqual);`,
         })
     }
 )
